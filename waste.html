@@ -4,415 +4,525 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agricultural Waste Management - KRISHI PRAKRITI</title>
+
+    <!-- Modern Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary-green: #2e7d32;
-            --light-green: #e8f5e9;
-            --dark-green: #1b5e20;
-            --accent-earth: #8d6e63;
-            --bg-color: #f4f7f4;
-            --text-dark: #2c3e50;
-            --text-muted: #546e7a;
-            --card-shadow: 0 8px 20px rgba(0,0,0,0.06);
-            --border-radius: 12px;
+            --bg-white: #ffffff;
+            --bg-soft: #f8fafc;
+            --border-subtle: #e2e8f0;
+
+            --brand-dark: #14532d;
+            --brand-primary: #16a34a;
+            --brand-hover: #15803d;
+            --brand-tint: #f0fdf4;
+
+            --text-heading: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
-        header {
-            text-align: center;
-            padding: 4rem 2rem;
-            border-bottom: 4px solid var(--water-blue);
-            margin-bottom: 2rem;
-            border-radius: 12px;
-            box-shadow: var(--card-shadow);
-            /* Add your image path here. The linear-gradient creates a readable overlay */
-            background-image: linear-gradient(rgba(255, 255, 255, 0.20), rgba(249, 251, 249, 0.80)), url('waste/back.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-        
-        
-     img {
-        max-width: 500px;
-    height: auto;
-    display: block;  /* Forces the image to behave like a block element */
-    margin: 0 auto;  /* Centers the block by applying equal left and right margins */
-    border-radius: 4px;
-}
 
-        
-        p, span {
-            text-align: justify;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-dark);
-            line-height: 1.6;
-            padding: 20px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1100px;
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-heading);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Sticky Top Navigation --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            width: 100%;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1400px;
             margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        /* Hero Header */
-
-        header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-            line-height: 1.2;
-            letter-spacing: 0.5px;
-        }
-
-        header .subtitle {
-            color: #381E1E;
+        .brand-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
             font-size: 1.2rem;
-            font-weight: 500;
-        }
-
-        /* Intro Section */
-        .intro-section {
-            background: white;
-            padding: 3rem;
-            border-radius: 0 0 var(--border-radius) var(--border-radius);
-            box-shadow: var(--card-shadow);
-            margin-bottom: 3rem;
-            border-bottom: 5px solid var(--accent-earth);
-        }
-
-        .intro-section p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .intro-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Section Titles */
-        .section-title {
-            text-align: center;
-            color: var(--dark-green);
-            font-size: 2rem;
-            margin-bottom: 2.5rem;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 70px;
-            height: 4px;
-            background-color: var(--accent-earth);
-            margin: 12px auto 0;
-            border-radius: 2px;
-        }
-
-        /* Capabilities Grid */
-        .capabilities-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            margin-bottom: 4rem;
-        }
-
-        .capability-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            border-left: 5px solid var(--primary-green);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .capability-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-        }
-
-        /* SINGLE Image styles for the capability cards */
-        .capability-card > img {
-            width: 100%;
-            height: 95%;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-top: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-
-        /* MULTIPLE Images Grid styles for cards with clustered images */
-        .multi-img-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .multi-img-grid img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-
-        .capability-card h3 {
-            color: var(--primary-green);
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-
-        .capability-card p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        /* Impact & Sustainability Section */
-        .impact-section {
-            background: white;
-            padding: 1rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            margin-bottom: 4rem;
-        }
-
-        .impact-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .impact-list li {
-            background: var(--light-green);
-            padding: 1.5rem ;
-            border-radius: 8px;
-            border: 1px solid #c8e6c9;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .impact-list li strong {
-            color: var(--dark-green);
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .impact-list li span {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
-
-        /* Image sizing specifically for the impact list item */
-        .impact-list li img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-top: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-
-        /* Vision Section */
-        .vision-section {
-            background: linear-gradient(135deg, var(--accent-earth) 0%, #5d4037 100%);
-            color: white;
-            padding: 3rem;
-            border-radius: var(--border-radius);
-            text-align: center;
-            box-shadow: var(--card-shadow);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .vision-section::before {
-            content: '"';
-            position: absolute;
-            top: -20px;
-            left: 20px;
-            font-size: 150px;
-            color: rgba(255,255,255,0.1);
-            font-family: serif;
-        }
-
-        .vision-section h2 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: #d7ccc8;
-        }
-
-        .vision-section p {
-            font-size: 1.25rem;
-            font-style: italic;
-            max-width: 900px;
-            margin: 0 auto;
-            line-height: 1.8;
-        }
-
-        .book-now-btn {
-            display: table; 
-            margin: 20px auto 0; 
-            background-color: green;
-            color: white;
+            color: var(--brand-dark);
             text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 5px;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-home {
+            font-weight: 600 !important;
+            color: var(--brand-dark) !important;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--brand-primary);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
             font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
-        .book-now-btn:hover {
-            background-color: gray;
-            transform: translateY(-2px);
+        .btn-primary:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-1px);
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: #ffffff;
+        }
+
+        /* --- Full-Width Hero --- */
+        .hero {
+            width: 100%;
+            background-image: linear-gradient(135deg, rgba(20, 83, 45, 0.9), rgba(15, 23, 42, 0.84)), url('waste/back.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 6rem 3rem;
+        }
+
+        .hero-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            max-width: 850px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            color: #e2e8f0;
+            font-size: 1.12rem;
+            max-width: 820px;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* --- Full-Width Section Bands --- */
+        .section-band {
+            width: 100%;
+            padding: 5rem 3rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .band-white {
+            background-color: var(--bg-white);
+        }
+
+        .band-soft {
+            background-color: var(--bg-soft);
+        }
+
+        .band-dark {
+            background-color: #071912;
+            border-bottom: none;
+        }
+
+        .section-inner {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--brand-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-inner h2 {
+            font-size: 2.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 780px;
+            margin-bottom: 3rem;
+        }
+
+        .band-dark .section-eyebrow { color: #86efac; }
+        .band-dark h2, .band-dark h3 { color: #ffffff; }
+        .band-dark .section-lead { color: #e2e8f0; }
+
+        /* --- Service Area Grid --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-item {
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--brand-primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-item p {
+            font-size: 1.02rem;
+            color: var(--text-body);
+            margin-bottom: 1.25rem;
+        }
+
+        .service-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            margin-top: auto;
+            display: block;
+        }
+
+        /* --- Dark Impact Columns --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .impact-item {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(134, 239, 172, 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .impact-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .impact-item p {
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+
+        .impact-item img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: block;
+        }
+
+        /* --- Vision / Bottom CTA Banner --- */
+        .cta-band {
+            width: 100%;
+            background-color: var(--brand-tint);
+            padding: 4.5rem 3rem;
+            border-top: 1px solid #bbf7d0;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cta-text {
+            max-width: 820px;
+        }
+
+        .cta-text h2 {
+            font-size: 2rem;
+            color: var(--brand-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-text p {
+            font-size: 1.08rem;
+            color: var(--text-body);
+        }
+
+        /* --- Footer --- */
+        footer {
+            width: 100%;
+            background: var(--bg-white);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 850px) {
+            .nav-inner, .hero, .section-band, .cta-band, footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
             }
-            .impact-list {
+            .nav-links a:not(.nav-home):not(.btn-primary) {
+                display: none;
+            }
+            .nav-links {
+                gap: 1.25rem;
+            }
+            .grid-2 {
                 grid-template-columns: 1fr;
             }
-            .intro-section {
-                padding: 2rem;
-            }
-            .capability-card > img {
-                height: 200px; 
-            }
-            .multi-img-grid img {
-                height: 180px;
-            }
         }
-        
     </style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <header>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand-logo">KRISHI PRAKRITI</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="#services">Service Area</a>
+                <a href="#impact">Impact</a>
+                <a href="#vision">Our Vision</a>
+                <a href="contact.html" class="btn-primary">Book Service</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Width Hero -->
+    <header class="hero">
+        <div class="hero-inner">
+            <span class="hero-badge">Environmental Sustainability & Bio-Based Resource Utilisation</span>
             <h1>Integrated Agricultural Waste Management</h1>
-            <h5 class="subtitle">Environmental Sustainability & Bio-Based Resource Utilisation</h5>
-        </header>
+            <p>We promote a resource-efficient, circular agricultural ecosystem that converts post-harvest biomass into value-added materials for agriculture, livestock, packaging, nursery applications, and renewable energy industries—generating additional income opportunities for farmers, rural entrepreneurs, and women-led self-help groups (SHGs).</p>
+            <div class="hero-actions">
+                <a href="contact.html" class="btn-primary">Book Service</a>
+                <a href="#services" class="btn-outline-light">Explore Service Areas</a>
+            </div>
+        </div>
+    </header>
 
-        <section class="intro-section">
-            <p>We promote a resource-efficient, circular agricultural ecosystem that converts post-harvest biomass into value-added materials for agriculture, livestock, packaging, nursery applications, and renewable energy industries. Through mechanisation, decentralised processing infrastructure, and market-linked supply chains, we aim to improve residue utilisation while generating additional income opportunities for farmers, rural entrepreneurs, and women-led self-help groups (SHGs).</p>
-            <a href="#" class="book-now-btn">Book Service</a>
-        </section>
+    <!-- Service Area -->
+    <section id="services" class="section-band band-white">
+        <div class="section-inner">
+            <span class="section-eyebrow">What We Deliver</span>
+            <h2>Service Area</h2>
+            <p class="section-lead">Through mechanisation, decentralised processing infrastructure, and market-linked supply chains, we transform post-harvest crop residues into commercially valuable bio-based products.</p>
 
-        <h2 class="section-title">Service Area</h2>
-        
-        <section class="capabilities-grid">
-            <div class="capability-card">
-                <h3>Mechanised Crop Residue Recovery</h3>
-                <p>Efficient collection, baling, chopping, and aggregation of paddy straw and other agricultural residues.</p>
-                <img src="waste/1.webp" alt="Mechanised Crop Residue Recovery">
-            </div>
-            
-            <div class="capability-card">
-                <h3>Biomass Processing & Valorisation</h3>
-                <p>Conversion of agricultural waste into chopped biomass, straw powder, fibre, and other value-added raw materials.</p>
-                <img src="waste/2.webp" alt="Biomass Processing & Valorisation">
-            </div>
-            
-            <div class="capability-card">
-                <h3>Bio-Based Product Development</h3>
-                <p>Development of straw-based nursery growing media, poultry bedding, fibre-based packaging, paper, cardboard, and artisan products.</p>
-                <img src="waste/3.webp" alt="Bio-Based Product Development">
-            </div>
-            
-            <div class="capability-card">
-                <h3>Circular Bioeconomy Solutions</h3>
-                <p>Establishment of resource recovery and utilisation pathways that transform agricultural waste into commercially valuable products.</p>
-                <!-- Clustered Images wrapped in a grid -->
-                
-                    
-                    
+            <div class="grid-2">
+                <div class="service-item">
+                    <h3>Mechanised Crop Residue Recovery</h3>
+                    <p>Efficient collection, baling, chopping, and aggregation of paddy straw and other agricultural residues.</p>
+                    <img src="waste/1.webp" alt="Mechanised Crop Residue Recovery">
+                </div>
+
+                <div class="service-item">
+                    <h3>Biomass Processing & Valorisation</h3>
+                    <p>Conversion of agricultural waste into chopped biomass, straw powder, fibre, and other value-added raw materials.</p>
+                    <img src="waste/2.webp" alt="Biomass Processing & Valorisation">
+                </div>
+
+                <div class="service-item">
+                    <h3>Bio-Based Product Development</h3>
+                    <p>Development of straw-based nursery growing media, poultry bedding, fibre-based packaging, paper, cardboard, and artisan products.</p>
+                    <img src="waste/3.webp" alt="Bio-Based Product Development">
+                </div>
+
+                <div class="service-item">
+                    <h3>Circular Bioeconomy Solutions</h3>
+                    <p>Establishment of resource recovery and utilisation pathways that transform agricultural waste into commercially valuable products.</p>
                     <img src="waste/4.webp" alt="Circular Bioeconomy Solutions">
-                
-            </div>
-            
-            <div class="capability-card">
-                <h3>Biomass Supply Chain Management</h3>
-                <p>Development of decentralised collection, storage, transportation, processing, and buyer-linkage networks.</p>
-            </div>
-            
-            <div class="capability-card">
-                <h3>Renewable Energy Applications</h3>
-                <p>Exploring agricultural biomass utilisation for biogas and other bioenergy applications, subject to technical and economic feasibility.</p>
-            </div>
-            
-            <div class="capability-card">
-                <h3>Rural Enterprise & Women Empowerment</h3>
-                <p>Promoting SHG-led biomass processing, mushroom cultivation, handmade paper, and other village-level enterprises.</p>
-            <img src="waste/5.webp" alt="Rural Enterprise & Women Empowerment">
-            </div>
-            
+                </div>
 
-            <div class="capability-card">
-                <h3>Livestock Fodder Solutions</h3>
-                <p>Processing crop residues into nutrient-rich, easily digestible animal feed to support local livestock farming ecosystems.</p>
-            </div>
-            
-            
-        </section>
+                <div class="service-item">
+                    <h3>Rural Enterprise & Women Empowerment</h3>
+                    <p>Promoting SHG-led biomass processing, mushroom cultivation, handmade paper, and other village-level enterprises.</p>
+                    <img src="waste/5.webp" alt="Rural Enterprise & Women Empowerment">
+                </div>
 
-        <section class="impact-section">
-            <h2 class="section-title">Environmental Impact & Sustainability</h2>
-            <ul class="impact-list">
-                <li>
-                    <strong>Reduction in Open-Field Burning</strong>
-                    <span>Promoting alternative residue management pathways to minimise crop-residue burning and associated air pollution.</span>
+                <div class="service-item">
+                    <h3>Biomass Supply Chain Management</h3>
+                    <p>Development of decentralised collection, storage, transportation, processing, and buyer-linkage networks.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Renewable Energy Applications</h3>
+                    <p>Exploring agricultural biomass utilisation for biogas and other bioenergy applications, subject to technical and economic feasibility.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Livestock Fodder Solutions</h3>
+                    <p>Processing crop residues into nutrient-rich, easily digestible animal feed to support local livestock farming ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Environmental Impact & Sustainability (Dark Band) -->
+    <section id="impact" class="section-band band-dark">
+        <div class="section-inner">
+            <span class="section-eyebrow">Proven Outcomes</span>
+            <h2>Environmental Impact & Sustainability</h2>
+            <p class="section-lead">Replacing open-field residue burning with organised recovery and circular bio-based value chains.</p>
+
+            <div class="grid-3">
+                <div class="impact-item">
+                    <h3>Reduction in Open-Field Burning</h3>
+                    <p>Promoting alternative residue management pathways to minimise crop-residue burning and associated air pollution.</p>
                     <img src="waste/6.webp" alt="Reduction in Open-Field Burning">
-                </li>
-                
-                <li>
-                    <strong>Climate Change Mitigation</strong>
-                    <span>Supporting lower-emission agricultural practices and exploring biomass utilisation pathways that can contribute to greenhouse gas emission reduction.</span>
-                </li>
-                <li>
-                    <strong>Resource Conservation</strong>
-                    <span>Encouraging efficient utilisation of agricultural biomass, reducing waste generation, and promoting responsible resource management.</span>
-                </li>
-                <li>
-                    <strong>Soil Health Protection</strong>
-                    <span>Promoting appropriate residue management practices that support soil organic matter conservation and long-term soil sustainability.</span>
-                </li>
-                <li>
-                    <strong>Pollution Prevention</strong>
-                    <span>Reducing uncontrolled biomass disposal and associated environmental contamination through organised collection and processing.</span>
-                </li>
-                <li>
-                    <strong>Circular Resource Utilisation</strong>
-                    <span>Replacing selected conventional raw materials with agricultural residue-based alternatives wherever technically and commercially feasible.</span>
-                </li>
-                <li>
-                    <strong>Sustainable Rural Development</strong>
-                    <span>Creating decentralised value chains that combine environmental protection, additional farmer income, local employment, and inclusive economic growth.</span>
-                </li>
-            </ul>
-        </section>
+                </div>
 
-        <section class="vision-section">
-            <h2>Our Vision</h2>
-            <p>To establish an integrated agricultural circular economy where crop residues are transformed from an environmental burden into valuable economic resources. We aim to accelerate the transition towards low-waste, resource-efficient, climate-resilient agriculture while reducing environmental pollution, strengthening rural livelihoods, and creating sustainable bio-based industries.</p>
-        </section>
+                <div class="impact-item">
+                    <h3>Climate Change Mitigation</h3>
+                    <p>Supporting lower-emission agricultural practices and exploring biomass utilisation pathways that can contribute to greenhouse gas emission reduction.</p>
+                </div>
 
-    </div>
+                <div class="impact-item">
+                    <h3>Resource Conservation</h3>
+                    <p>Encouraging efficient utilisation of agricultural biomass, reducing waste generation, and promoting responsible resource management.</p>
+                </div>
+
+                <div class="impact-item">
+                    <h3>Soil Health Protection</h3>
+                    <p>Promoting appropriate residue management practices that support soil organic matter conservation and long-term soil sustainability.</p>
+                </div>
+
+                <div class="impact-item">
+                    <h3>Pollution Prevention</h3>
+                    <p>Reducing uncontrolled biomass disposal and associated environmental contamination through organised collection and processing.</p>
+                </div>
+
+                <div class="impact-item">
+                    <h3>Circular Resource Utilisation</h3>
+                    <p>Replacing selected conventional raw materials with agricultural residue-based alternatives wherever technically and commercially feasible.</p>
+                </div>
+
+                <div class="impact-item">
+                    <h3>Sustainable Rural Development</h3>
+                    <p>Creating decentralised value chains that combine environmental protection, additional farmer income, local employment, and inclusive economic growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Vision & Conversion CTA -->
+    <section id="vision" class="cta-band">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <span class="section-eyebrow">Our Vision</span>
+                <h2>Building an Integrated Agricultural Circular Economy</h2>
+                <p>To establish an integrated agricultural circular economy where crop residues are transformed from an environmental burden into valuable economic resources—accelerating the transition towards low-waste, resource-efficient, climate-resilient agriculture while reducing environmental pollution, strengthening rural livelihoods, and creating sustainable bio-based industries.</p>
+            </div>
+            <a href="contact.html" class="btn-primary">Partner With Us</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 KRISHI PRAKRITI. Sustainable Agriculture & Water Management.
+    </footer>
 
 </body>
 </html>
