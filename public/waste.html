@@ -151,9 +151,10 @@
         /* --- Full-Width Hero --- */
         .hero {
             width: 100%;
-            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.92), rgba(44, 34, 24, 0.82)), url('waste/back.jpg');
+            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.42), rgba(44, 34, 24, 0.52)), url('waste/back.jpg');
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             color: #faf8f5;
             padding: 6.5rem 3rem;
         }
@@ -218,6 +219,11 @@
             border-bottom: none;
         }
 
+        .band-green {
+            background-color: #033C02;
+            border-bottom: none;
+        }
+
         .section-inner {
             width: 100%;
             max-width: 1360px;
@@ -225,7 +231,7 @@
         }
 
         .section-eyebrow {
-            font-size: 0.82rem;
+            font-size: 1rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.12em;
@@ -246,9 +252,22 @@
             margin-bottom: 3.25rem;
         }
 
-        .band-dark .section-eyebrow { color: #e2a278; }
-        .band-dark h2, .band-dark h3 { color: #faf8f5; }
-        .band-dark .section-lead { color: #cbd5ce; }
+        .band-dark .section-eyebrow,
+        .band-green .section-eyebrow {
+            color: #e2a278;
+        }
+
+        .band-dark h2,
+        .band-dark h3,
+        .band-green h2,
+        .band-green h3 {
+            color: #faf8f5;
+        }
+
+        .band-dark .section-lead,
+        .band-green .section-lead {
+            color: #c6d0c6;
+        }
 
         /* --- Service Area Grid (Card Style) --- */
         .grid-2 {
@@ -257,45 +276,58 @@
             gap: 2rem;
         }
 
-        .service-item {
-            background-color: var(--bg-card);
-            padding: 2rem;
-            border-radius: 18px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 4px 20px rgba(28, 25, 23, 0.03);
+.service-item {
+            background: none;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
             display: flex;
             flex-direction: column;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .service-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(28, 25, 23, 0.07);
-            border-color: #d6c5b3;
+            transform: none;
+            box-shadow: none;
+            border-color: transparent;
         }
 
         .service-item h3 {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             color: var(--brand-dark);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
         }
 
         .service-item p {
             font-size: 1rem;
             color: var(--text-body);
-            margin-bottom: 1.5rem;
+            margin-bottom: 0;
         }
 
-        .service-item img {
+        /* --- 5-in-1-Row Image Gallery Below Service Texts --- */
+        .service-gallery {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .service-gallery img {
             width: 100%;
-            height: 250px;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
             border-radius: 12px;
-            margin-top: auto;
+            border: 1px solid var(--border-subtle);
             display: block;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* --- Dark Impact Columns (Soft Glass Cards) --- */
+        .service-gallery img:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(28, 25, 23, 0.1);
+        }
+
+        /* --- Dark / Green Impact Columns (Soft Glass Cards) --- */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -303,38 +335,29 @@
         }
 
         .impact-item {
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.05);
             padding: 1.85rem;
             border-radius: 16px;
-            border: 1px solid rgba(250, 248, 245, 0.1);
+            border: 1px solid rgba(250, 248, 245, 0.12);
             display: flex;
             flex-direction: column;
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .impact-item:hover {
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(226, 162, 120, 0.35);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(226, 162, 120, 0.4);
         }
 
         .impact-item h3 {
             font-size: 1.25rem;
+            color: #ffffff;
             margin-bottom: 0.65rem;
         }
 
         .impact-item p {
             color: #d3dcd6;
             font-size: 0.98rem;
-        }
-
-        .impact-item img {
-            width: 100%;
-            height: 205px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-top: 1.25rem;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            display: block;
         }
 
         /* --- Vision / Bottom CTA Banner --- */
@@ -404,6 +427,12 @@
             .grid-2 {
                 grid-template-columns: 1fr;
             }
+            .service-gallery {
+                gap: 0.45rem;
+            }
+            .service-gallery img {
+                border-radius: 8px;
+            }
         }
     </style>
 </head>
@@ -439,39 +468,34 @@
     <!-- Service Area -->
     <section id="services" class="section-band band-white">
         <div class="section-inner">
-            <span class="section-eyebrow">What We Deliver</span>
-            <h2>Service Area</h2>
+            
+            <h2>What We Deliver</h2>
             <p class="section-lead">Through mechanisation, decentralised processing infrastructure, and market-linked supply chains, we transform post-harvest crop residues into commercially valuable bio-based products.</p>
 
             <div class="grid-2">
                 <div class="service-item">
                     <h3>Mechanised Crop Residue Recovery</h3>
                     <p>Efficient collection, baling, chopping, and aggregation of paddy straw and other agricultural residues.</p>
-                    <img src="waste/1.webp" alt="Mechanised Crop Residue Recovery">
                 </div>
 
                 <div class="service-item">
                     <h3>Biomass Processing & Valorisation</h3>
                     <p>Conversion of agricultural waste into chopped biomass, straw powder, fibre, and other value-added raw materials.</p>
-                    <img src="waste/2.webp" alt="Biomass Processing & Valorisation">
                 </div>
 
                 <div class="service-item">
                     <h3>Bio-Based Product Development</h3>
                     <p>Development of straw-based nursery growing media, poultry bedding, fibre-based packaging, paper, cardboard, and artisan products.</p>
-                    <img src="waste/3.webp" alt="Bio-Based Product Development">
                 </div>
 
                 <div class="service-item">
                     <h3>Circular Bioeconomy Solutions</h3>
                     <p>Establishment of resource recovery and utilisation pathways that transform agricultural waste into commercially valuable products.</p>
-                    <img src="waste/4.webp" alt="Circular Bioeconomy Solutions">
                 </div>
 
                 <div class="service-item">
                     <h3>Rural Enterprise & Women Empowerment</h3>
                     <p>Promoting SHG-led biomass processing, mushroom cultivation, handmade paper, and other village-level enterprises.</p>
-                    <img src="waste/5.webp" alt="Rural Enterprise & Women Empowerment">
                 </div>
 
                 <div class="service-item">
@@ -489,11 +513,20 @@
                     <p>Processing crop residues into nutrient-rich, easily digestible animal feed to support local livestock farming ecosystems.</p>
                 </div>
             </div>
+
+            <!-- 5 Images in 1 Row -->
+            <div class="service-gallery">
+                <img src="waste/1.webp" alt="Mechanised Crop Residue Recovery">
+                <img src="waste/2.webp" alt="Biomass Processing & Valorisation">
+                <img src="waste/3.webp" alt="Bio-Based Product Development">
+                <img src="waste/4.webp" alt="Circular Bioeconomy Solutions">
+                <img src="waste/5.webp" alt="Rural Enterprise & Women Empowerment">
+            </div>
         </div>
     </section>
 
-    <!-- Environmental Impact & Sustainability (Dark Band) -->
-    <section id="impact" class="section-band band-dark">
+    <!-- Environmental Impact & Sustainability (Green Band) -->
+    <section id="impact" class="section-band band-green">
         <div class="section-inner">
             <span class="section-eyebrow">Proven Outcomes</span>
             <h2>Environmental Impact & Sustainability</h2>
@@ -503,7 +536,6 @@
                 <div class="impact-item">
                     <h3>Reduction in Open-Field Burning</h3>
                     <p>Promoting alternative residue management pathways to minimise crop-residue burning and associated air pollution.</p>
-                    <img src="waste/6.webp" alt="Reduction in Open-Field Burning">
                 </div>
 
                 <div class="impact-item">

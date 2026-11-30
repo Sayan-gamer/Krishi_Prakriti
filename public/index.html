@@ -1,9 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krishi Prakriti</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary SEO Meta Tags -->
+<title>Krishi Prakriti</title>
+<meta name="description" content="Krishi Prakriti is an Indian Agri-Tech initiative driving sustainable farming through Alternate Wetting and Drying (AWD), AI crop disease detection, agricultural waste management, and precision drone services.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://krishiprakriti.com/">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp Previews) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krishiprakriti.com/">
+<meta property="og:site_name" content="Krishi Prakriti">
+<meta property="og:title" content="Krishi Prakriti">
+<meta property="og:description" content="Transforming Indian agriculture with climate-smart AWD rice farming, AI crop disease detection, agricultural waste management, and drone technology.">
+<meta property="og:image" content="https://krishiprakriti.com/images/1st.webp">
+
+<!-- Structured Data (JSON-LD) for Google Brand Recognition -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Krishi Prakriti",
+  "url": "https://krishiprakriti.com",
+  "logo": "https://krishiprakriti.com/images/1st.webp",
+  "description": "Agri-Tech initiative focused on Alternate Wetting and Drying (AWD), AI crop disease detection, agricultural waste management, and drone services.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kharagpur",
+    "addressRegion": "West Bengal",
+    "addressCountry": "IN"
+  }
+}
+</script>
     <style>
         /* Base & Reset */
         :root {
@@ -45,7 +76,7 @@
         }
         .heading1 {
             color: var(--primary);
-            font-size: 1.9rem;
+            font-size: 1.65rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             font-weight: 800;
@@ -350,7 +381,33 @@
         }
 
         /* 2. About Us Section */
-        .about-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; }
+.about-section {
+    width: 100%;
+    min-height: 100vh; /* Use 500px–600px instead if you want a banner rather than a full screen */
+    
+    /* Dark overlay + background image */
+    background-image: 
+        linear-gradient(rgba(20, 40, 30, 0.1), rgba(15, 23, 42, .2)),
+        url('back04.jpeg');
+    
+    background-size: cover;         /* Scales image to fill the entire area without stretching */
+    background-position: center;    /* Keeps the focal point centered */
+    background-repeat: no-repeat;   /* Prevents tiling */
+    
+    /* Center inner content */
+    
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem;
+    color: #ffffff;
+}
+
+/* Optional: Keep inner text constrained while the background stays full-width */
+.about-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
         .about-content { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
         .about-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
         .about-content p:last-child { margin-bottom: 0; }
@@ -598,9 +655,9 @@
     <nav>
         <a href="#home" class="heading1">Krishi Prakriti</a>
         <div class="nav-links">
-            <a href="#home">Home</a>
+            <a href="#home">HOME</a>
             <div class="dropdown">
-                <a href="#" class="dropbtn">Services ▾</a>
+                <a href="#" class="dropbtn">SERVICES ▾</a>
                 <div class="dropdown-content">
                     <a href="awd.html">AWD</a>
                     <a href="waste.html">Agricultural Waste Management</a>
@@ -609,8 +666,8 @@
                 </div>
             </div>
             
-            <a href="#about">About Us</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="#about">ABOUT US</a>
+            <a href="contact.html">CONTACT US</a>
             
 
         </div>
@@ -729,7 +786,7 @@
 
     <!-- 4. About Us Section -->
     <section class="about-section" id="about">
-        <h2 class="section-title">About Us</h2>
+        <h2 class="section-title" style="color: white">About Us</h2>
         <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
         
         <div class="about-content">
