@@ -16,7 +16,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
         body {
-            min-height: 100vh; /* Covers full page height on both mobile and desktop */
+            min-height: 100vh;
             margin: 0;
             background: linear-gradient(#CFE3F1, #84A4E9);
             color: var(--text);
@@ -30,35 +30,33 @@
             display: block;
         }
         
-        /* Navbar - Desktop & Mobile Friendly */
+        /* Navbar - Logo Left, Links Right */
         nav { 
             background: #fff; 
-            padding: 1rem 5%; 
+            padding: 0.85rem 5%; 
             display: flex; 
-            justify-content: center; 
+            justify-content: space-between; 
             align-items: center; 
+            gap: 1.5rem;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
             position: sticky; 
             top: 0; 
             z-index: 100; 
         }
-        nav h1 { color: var(--primary); font-size: 1.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; white-space: nowrap; margin: 0; }
-        
         .heading1 {
             color: var(--primary);
-            padding: 1rem 5%;
-            text-align: center;
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             font-weight: 800;
             white-space: nowrap;
             margin: 0;
+            text-decoration: none;
         }
         
         .nav-links { 
             display: flex; 
-            gap: 1rem; 
+            gap: 1.25rem; 
             align-items: center; 
         }
         .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; transition: color 0.3s; font-size: 1rem; white-space: nowrap; }
@@ -74,16 +72,17 @@
         @media (max-width: 900px) {
             nav {
                 flex-direction: column;
-                align-items: stretch;
-                gap: 1rem;
-                padding: .4rem;
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding: 0.75rem 4%;
             }
             .nav-links {
                 width: 100%;
+                justify-content: flex-start;
                 overflow-x: auto;
                 flex-wrap: nowrap;
                 -webkit-overflow-scrolling: touch;
-                padding-bottom: 5px; 
+                padding-bottom: 4px; 
                 -ms-overflow-style: none;  
                 scrollbar-width: none;  
             }
@@ -95,7 +94,7 @@
 
         /* 1. Services Section (Slider) */
         .services-section {
-            padding: 4rem 0; 
+            padding: 3rem 0; 
             background-image: url('flow.webp');
             background-repeat: no-repeat;
             background-position: center center;
@@ -148,66 +147,127 @@
         .dot { width: 14px; height: 14px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: background 0.3s; }
         .dot.active, .dot:hover { background: var(--primary-light); }
 
-        /* 2. About Us Section */
-        .about-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; }
-        .about-content { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
-        .about-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
-        .about-content p:last-child { margin-bottom: 0; }
-        
-        /* Mission and Vision Styles */
-        .mission-vision-wrapper { padding: 2rem; margin-bottom: 2rem; justify-content: center; }
-        .mv-card { background: white; flex: 1; min-width: 0; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; border-bottom: 5px solid var(--primary); transition: transform 0.3s ease; }
-        .mv-card:hover { transform: translateY(-5px); }
-        .mv-card h3 { color: var(--dark); font-size: 1.6rem; text-align: center; margin-bottom: 1rem; letter-spacing: 1px; }
-        .mv-card p { font-size: 1.15rem; color: #555; margin-bottom: 1rem; }
-        .mv-card p:last-child { margin-bottom: 0; }
-
-        .gallery-section h2 {
-            padding: 1rem 5%;
-            margin: 2rem;
-        }
-
-        .image-row {
-            display: flex;
-            gap: 1.5%;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            max-width: 1400px;
-            margin: 1.5rem auto 0;
-        }
-
-        .img-card {
-            flex: 1;
-            min-width: 0;
+        /* AWD Section - No Extra Outer Free Space */
+        .awd-section {
+            background-image: url('awdback.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 0;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
-        .img-card img {
+        .awd-content {
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            padding: 2.5rem 5%;
+            border-radius: 0;
+            max-width: 100%;
             width: 100%;
-            height: auto;
-            object-fit: cover;
-            aspect-ratio: 1 / 1;
+            text-align: center;
+        }
+
+        .awd-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .awd-content p {
+            font-size: 1.15rem;
+            line-height: 1.75;
+            color: #e8f5e9;
+            text-align: justify;
+            margin-top: 1rem;
+            max-width: 1300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Impact Section Layout */
+        .impact-section {
+            display: flex;
+            background: linear-gradient(#1F3C4E, #294F60);
+            align-items: center;
+            justify-content: space-between;
+            margin: 2rem auto 0;
+            max-width: 1300px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            gap: 2rem;
         }
 
-        /* Hover animation */
-        .img-card img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
-            border: 2px solid var(--primary-light);
+        .impact-left {
+            flex: 1;
         }
 
-        /* Partner Section */
-        .partner-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; background: #82ABE0; border-radius: 12px; }
-        .partner-content { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
-        .partner-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
-        .partner-content p:last-child { margin-bottom: 0; }
-       
-        /* 4. App Showcase Section */
+        .impact-left h3 {
+            padding: 0.5rem;
+            font-size: 2.6rem;
+            line-height: 1.2;
+            color: #ffffff;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .impact-right {
+            flex: 1.2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .impact-icon {
+            width: 70px;
+            height: 70px;
+            background: #849c63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            font-size: 2rem; 
+            color: white;
+        }
+
+        .impact-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .impact-num {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #29b6f6;
+            margin: 4px 0;
+            line-height: 1;
+        }
+
+        .impact-text {
+            font-size: 0.95rem;
+            color: #e8f5e9;
+            line-height: 1.4;
+            text-indent: 0;
+            text-align: center;
+        }
+
+        /* App Showcase Section (Placed Directly After AWD) */
         .app-section {
             background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('flow.webp');
             background-repeat: no-repeat;
@@ -215,7 +275,7 @@
             background-attachment: fixed;
             background-size: cover;
             color: white;
-            padding: 5rem 5%;
+            padding: 4rem 5%;
             display: flex;
             align-items: center;
             justify-content: space-between; 
@@ -289,13 +349,74 @@
             border-bottom-right-radius: 25px;
         }
 
+        /* 2. About Us Section */
+        .about-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; }
+        .about-content { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
+        .about-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
+        .about-content p:last-child { margin-bottom: 0; }
+        
+        /* Partner Section */
+        .partner-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto 2rem; text-align: center; background: #82ABE0; border-radius: 12px; }
+        .partner-content { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
+        .partner-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
+        .partner-content p:last-child { margin-bottom: 0; }
+
+        /* Mission and Vision Styles */
+        .mission-vision-wrapper { padding: 2rem; margin-bottom: 2rem; justify-content: center; }
+        .mv-card { background: white; flex: 1; min-width: 0; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; border-bottom: 5px solid var(--primary); transition: transform 0.3s ease; }
+        .mv-card:hover { transform: translateY(-5px); }
+        .mv-card h3 { color: var(--dark); font-size: 1.6rem; text-align: center; margin-bottom: 1rem; letter-spacing: 1px; }
+        .mv-card p { font-size: 1.15rem; color: #555; margin-bottom: 1rem; }
+        .mv-card p:last-child { margin-bottom: 0; }
+
+        .gallery-section h2 {
+            padding: 1rem 5%;
+            margin: 2rem;
+        }
+
+        .image-row {
+            display: flex;
+            gap: 1.5%;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1400px;
+            margin: 1.5rem auto 0;
+        }
+
+        .img-card {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .img-card img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+            border: 2px solid var(--primary-light);
+        }
+
+        .dropdown {
+            position: relative;
+        }
         .dropdown-content {
             display: none;
             position: absolute;
             background-color: #f9f9f9;
-            min-width: 160px;
+            min-width: 180px;
             box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 1;
+            z-index: 10;
         }
         .dropdown-content a {
             color: #333;
@@ -308,123 +429,6 @@
         }
         .dropdown:hover .dropdown-content {
             display: block;
-        }
-
-        /* AWD Section with Parallax Background */
-        .awd-section {
-            background-image: url('awdback.webp');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-attachment: fixed;
-            background-size: cover;
-            padding: 3rem 2%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .awd-content {
-            background: rgba(0, 0, 0, 0.65);
-            color: white;
-            padding: 3rem;
-            border-radius: 15px;
-            max-width: 95%;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        /* Impact Section Layout */
-        .impact-section {
-            display: flex;
-            background: linear-gradient(#1F3C4E, #294F60);
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 3.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 3.5rem 2rem;
-            border-radius: 12px;
-            text-align: left;
-            gap: 3rem;
-        }
-
-        .impact-left {
-            flex: 1;
-        }
-
-        .impact-left h3 {
-            padding: 1rem;
-            font-size: 2.8rem;
-            line-height: 1.2;
-            color: #ffffff;
-            text-transform: none;
-            letter-spacing: 0;
-        }
-
-        .impact-right {
-            flex: 1.2;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2.5rem;
-        }
-
-        .impact-card {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .impact-icon {
-            width: 70px;
-            height: 70px;
-            background: #849c63;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 16px;
-            overflow: hidden;
-            margin-bottom: 15px;
-            font-size: 2rem; 
-            color: white;
-        }
-
-        .impact-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .impact-num {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #29b6f6;
-            margin: 5px 0;
-            line-height: 1;
-        }
-
-        .impact-text {
-            font-size: 0.95rem;
-            color: #e8f5e9;
-            line-height: 1.4;
-            text-indent: 0;
-            text-align: center;
-        }
-
-        .awd-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: white; 
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .awd-content p {
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: #e8f5e9;
-            text-align: justify;
-            margin-top: 1.15rem;
         }
         
         /* --- 7 Images Gallery Section --- */
@@ -444,7 +448,7 @@
             background: #111;
             color: #ddd;
             padding: 4rem 5% 1.5rem;
-            margin-top: 0rem;
+            margin-top: 0;
         }
         .footer-container {
             display: flex;
@@ -500,7 +504,6 @@
 
         /* --- Responsive Fixes for Tablet & Mobile Backgrounds & Images --- */
         @media (max-width: 1024px) {
-            /* Prevents zoomed/broken background images on mobile browsers (iOS/Android) */
             .services-section,
             .awd-section,
             .app-section {
@@ -512,18 +515,18 @@
             .impact-section {
                 flex-direction: column;
                 text-align: center;
-                padding: 2rem 1rem;
+                padding: 1.5rem 1rem;
             }
             .impact-left h3 {
                 font-size: 2.2rem;
-                margin-bottom: 1rem;
+                margin-bottom: 0.5rem;
             }
             .impact-right {
                 grid-template-columns: 1fr 1fr;
                 width: 100%;
             }
             .awd-content {
-                padding: 1.5rem;
+                padding: 2rem 4%;
             }
             .mission-vision-wrapper {
                 padding: 0.5rem 0;
@@ -592,9 +595,8 @@
 </head>
 <body id="home">
 
-    <h1 class="heading1">Krishi Prakriti</h1>
-
     <nav>
+        <a href="#home" class="heading1">Krishi Prakriti</a>
         <div class="nav-links">
             <a href="#home">Home</a>
             <div class="dropdown">
@@ -610,11 +612,7 @@
             <a href="#about">About Us</a>
             <a href="contact.html">Contact Us</a>
             
-            <div class="lang-selector">
-                <select id="language" onchange="changeLanguage()">
-                    <option value="en">English</option>
-                </select>
-            </div>
+
         </div>
     </nav>
 
@@ -656,12 +654,11 @@
         </div>
     </section>
 
-    <!-- AWD Section -->
+    <!-- 2. AWD Section -->
     <section class="awd-section" id="awd">
         <div class="awd-content">
             <h2>Alternate Wetting and Drying (AWD)</h2>
-            <p>Alternate Wetting and Drying (AWD)
-KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a climate-smart rice cultivation technique that conserves water, reduces methane emissions, and minimizes the environmental footprint of paddy farming.</p>
+            <p>KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a climate-smart rice cultivation technique that conserves water, reduces methane emissions, and minimizes the environmental footprint of paddy farming.</p>
             <p>By optimizing irrigation practices and avoiding continuous flooding, AWD helps conserve valuable water resources, reduce greenhouse gas emissions, improve water-use efficiency, and strengthen climate resilience.</p>
             <p>Through farmer engagement and sustainable field practices, we aim to transform rice cultivation into a more resource-efficient and climate-friendly agricultural system while creating opportunities for high-integrity carbon credits and additional farmer income.</p>
 
@@ -699,7 +696,38 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
         </div>
     </section>
 
-    <!-- 2. About Us Section -->
+    <!-- 3. App Showcase Section (Directly After AWD) -->
+    <section class="app-section" id="app">
+        <div class="app-text">
+            <h2>Instant Crop Disease Detection</h2>
+            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyses images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
+            <ul class="app-features">
+                <li>
+                    <strong>Instant Disease Detection:</strong>  
+                    <span>AI/ML-powered image analysis enables farmers to identify crop diseases and abnormalities quickly using smartphone images.</span>
+                </li>
+                <li>
+                    <strong>AI-Based Diagnosis:</strong> 
+                    <span>Trained on crop-specific datasets to recognize common diseases, including Alternaria, Powdery Mildew, Bacterial Wilt, and other major crop infections.</span>
+                </li>
+                <li>
+                    <strong>Smart Treatment Recommendations:</strong> 
+                    <span>Provides disease-specific remedies and crop management suggestions to support timely and informed decision-making.</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="app-visual">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <img src="appimg.webp" alt="Krishi Prakriti App Screenshot" class="app-screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About Us Section -->
     <section class="about-section" id="about">
         <h2 class="section-title">About Us</h2>
         <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
@@ -710,6 +738,7 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
         </div>
     </section>
 
+    <!-- 5. Partner Section -->
     <section class="partner-section" id="partner">
         <h2 class="section-title">PARTNER WITH US</h2>
         <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Let's Collaborate to Create a Sustainable Agricultural Future.</h2>
@@ -719,7 +748,7 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
         </div>
     </section>
 
-    <!-- 7 Images Gallery & Mission/Vision Section -->
+    <!-- 6. Gallery & Mission/Vision Section -->
     <section class="gallery-section" id="gallery">
         <div class="mission-vision-wrapper">
             <!-- Mission Card -->
@@ -745,38 +774,6 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
                     <div class="img-card"><img src="pics/Picture5.png" alt="Image 5"></div>
                     <div class="img-card"><img src="pics/Picture6.png" alt="Image 6"></div>
                     <div class="img-card"><img src="pics/Picture7.png" alt="Image 7"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. App Showcase Section -->
-    <section class="app-section" id="app">
-        <div class="app-text">
-            <h2>Instant Crop Disease Detection</h2>
-            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyses images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
-            <ul class="app-features">
-                <li>
-                    <strong>Instant Disease Detection:</strong>  
-                    <span>AI/ML-powered image analysis enables farmers to identify crop diseases and abnormalities quickly using smartphone images.</span>
-                </li>
-                <li>
-                    <strong>AI-Based Diagnosis:</strong> 
-                    <span>Trained on crop-specific datasets to recognize common diseases, including Alternaria, Powdery Mildew, Bacterial Wilt, and other major crop infections.</span>
-                </li>
-                <li>
-                    <strong>Smart Treatment Recommendations:</strong> 
-                    <span>Provides disease-specific remedies and crop management suggestions to support timely and informed decision-making.</span>
-                </li>
-            </ul>
-            <a href="#download" class="download-btn">Explore App Features</a>
-        </div>
-        
-        <div class="app-visual">
-            <div class="phone-mockup">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                    <img src="appimg.webp" alt="Krishi Prakriti App Screenshot" class="app-screenshot">
                 </div>
             </div>
         </div>
@@ -808,10 +805,10 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
             <div class="footer-section">
                 <h3>Contact Us</h3>
                 <ul>
-                    <li>📍 Indian Institute of Technology Kharagpur, West Bengal</li>
-                    <li>📞 +91 99999 99999</li>
-                    <li>✉️ info@krishiprakriti.com</li>
-                    <li>🌐 www.krishiprakriti.com</li>
+                    <li>📍 Kharagpur, West Bengal</li>
+                    
+                    
+                    <li>🌐 krishiprakriti.com</li>
                 </ul>
             </div>
         </div>
