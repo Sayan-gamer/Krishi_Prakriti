@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWD Implementation & Carbon Services - KRISHI PRAKRITI</title>
+    
+    <!-- Modern Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-soft: #f8fafc;
+            --border-subtle: #e2e8f0;
+            
+            --brand-dark: #14532d;
+            --brand-primary: #16a34a;
+            --brand-hover: #15803d;
+            --brand-tint: #f0fdf4;
+
+            --text-heading: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-heading);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Sticky Top Navigation --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            width: 100%;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--brand-dark);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-home {
+            font-weight: 600 !important;
+            color: var(--brand-dark) !important;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--brand-primary);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: #ffffff;
+        }
+
+        /* --- Full-Width Hero --- */
+        .hero {
+            width: 100%;
+            background-image: linear-gradient(135deg, rgba(20, 83, 45, 0.9), rgba(15, 23, 42, 0.82)), url('awd/top.webp');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 6rem 3rem;
+        }
+
+        .hero-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            max-width: 850px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            color: #e2e8f0;
+            font-size: 1.18rem;
+            max-width: 720px;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* --- Full-Width Stats Strip --- */
+        .stats-band {
+            width: 100%;
+            background-color: #B9FCFE ;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 2.5rem 3rem;
+        }
+
+        .stats-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: grid;
+            
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--brand-primary);
+            line-height: 1.1;
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* --- Full-Width Section Bands --- */
+        .section-band {
+            width: 100%;
+            padding: 5rem 3rem;
+            
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .band-white {background-image: url('back03.jpeg');
+			
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover; }
+        
+
+        .section-inner {
+            width: 100%;
+            max-width: 1360px;
+            
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--brand-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-inner h2 {
+            font-size: 2.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 760px;
+            margin-bottom: 3rem;
+        }
+
+        .band-dark .section-eyebrow { color: #86efac; }
+        .band-dark h2, .band-dark h3 { color: #ffffff; }
+        .band-dark .section-lead { color: #cbd5e1; }
+
+        /* --- 3-Column Service Grid --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-item {
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--brand-primary);
+        }
+
+        .service-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-item p {
+            font-size: 1.02rem;
+            color: var(--text-body);
+        }
+
+        /* --- 3-Step Partnership Process --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .process-step {
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .step-tag {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .process-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        /* --- Field Gallery --- */
+        .gallery-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .img-caption {
+            margin-top: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        /* --- Dark Impact Columns --- */
+        .impact-item {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .impact-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .impact-item p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        /* --- Bottom Conversion CTA Banner --- */
+        .cta-band {
+            width: 100%;
+            background-color: var(--brand-tint);
+            padding: 4.5rem 3rem;
+            border-top: 1px solid #bbf7d0;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cta-text h2 {
+            font-size: 2rem;
+            color: var(--brand-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-text p {
+            font-size: 1.08rem;
+            color: var(--text-body);
+            max-width: 650px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            width: 100%;
+            background: var(--bg-white);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 850px) {
+            .nav-inner, .hero, .stats-band, .section-band, .cta-band, footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            .nav-links a:not(.nav-home):not(.btn-primary) {
+                display: none;
+            }
+            .nav-links {
+                gap: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand-logo">KRISHI PRAKRITI</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#process">How It Works</a>
+                <a href="#impact">Impact</a>
+                <a href="contact.html" class="btn-primary">Partner With Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Outcome-Driven Hero -->
+    <header class="hero">
+        <div class="hero-inner">
+            <span class="hero-badge">Alternate Wetting & Drying (AWD) Services</span>
+            <h1>Cut Rice Irrigation Costs by 25% and Unlock Verified Carbon Credits</h1>
+            <p>We manage end-to-end Alternate Wetting and Drying programs for rice-growing regions—reducing freshwater use and methane emissions while maintaining full crop yields.</p>
+            <div class="hero-actions">
+                <a href="contact.html" class="btn-primary">Book a Consultation</a>
+                <a href="#services" class="btn-outline-light">Explore Our Services</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Measurable Impact Strip -->
+    <div class="stats-band">
+        <div class="stats-inner">
+            <div>
+                <div class="stat-value">24–40%</div>
+                <div class="stat-label">Irrigation Water Saved</div>
+            </div>
+            <div>
+                <div class="stat-value">Up to 50%</div>
+                <div class="stat-label">Methane Emissions Reduced</div>
+            </div>
+            <div>
+                <div class="stat-value">20–25%</div>
+                <div class="stat-label">Lower Irrigation Expenses</div>
+            </div>
+            <div>
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Compromise on Crop Yield</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What We Deliver (3-Column Service Grid) -->
+    <section id="services" class="section-band band-white">
+        <div class="section-inner">
+            <span class="section-eyebrow" style="color:#5FE461">What We Deliver</span>
+            <h2 style="color:white">Turnkey AWD Program Management</h2>
+            <p class="section-lead" style="color:white">Conventional flooded rice consumes 90% of India's agricultural freshwater and drives methane emissions. We handle every technical step to transition your partner farms to AWD seamlessly.</p>
+
+            <div class="grid-3">
+                <div class="service-item">
+                    <h3 style="color:white">Turnkey Field Deployment</h3>
+                    <p style="color:white">We supply and install field water tubes (Pani Pipes) across participating rice plots and train farmers on simple, reliable irrigation timing.</p>
+                </div>
+                <div class="service-item">
+                    <h3 style="color:white">Seasonal Agronomic Support</h3>
+                    <p style="color:white">Our team oversees wetting and drying cycles, protects critical flowering stages, and optimizes weed and fertilizer schedules to safeguard yields.</p>
+                </div>
+                <div class="service-item">
+                    <h3 style="color:white">Carbon Credit Monetization</h3>
+                    <p style="color:white">We manage baseline modeling, digital field monitoring, independent third-party validation, and registry issuance to turn emission cuts into verified carbon credits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Partnership Works + Field Proof -->
+    <section id="process" class="section-band band-soft">
+        <div class="section-inner">
+            <span class="section-eyebrow">How It Works</span>
+            <h2>From Field Assessment to Verified Credits</h2>
+            <p class="section-lead">A structured, low-friction rollout designed for FPOs, agribusinesses, and sustainability partners.</p>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <span class="step-tag">Phase 01</span>
+                    <h3>Site & Baseline Assessment</h3>
+                    <p>We evaluate soil conditions, current flooding practices, and irrigation infrastructure to establish your project's emission baseline.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-tag">Phase 02</span>
+                    <h3>Seasonal AWD Rollout</h3>
+                    <p>We deploy monitoring pipes, onboard local farmers, and track water levels and drying intervals throughout the growing season.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-tag">Phase 03</span>
+                    <h3>Verification & Credit Issuance</h3>
+                    <p>We compile verified monitoring data for independent auditing so eligible net emission reductions (tCO₂e) are issued as carbon credits.</p>
+                </div>
+            </div>
+
+            <!-- Field Photos -->
+            <div class="gallery-row">
+                <div class="gallery-item">
+                    <img src="awd/pipe.webp" alt="Field Water Tube Installed in Paddy Field">
+                    <div class="img-caption">Active AWD Monitoring Tube Deployed in Partner Paddy Field</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="awd/pipe_install.webp" alt="Field Pipe Installation">
+                    <div class="img-caption">On-Ground Installation & Farmer Training</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Environmental & Business Impact -->
+    <section id="impact" class="section-band band-dark" style="background-image: url('flow03.webp');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;">
+        <div class="section-inner">
+            <span class="section-eyebrow">Proven Outcomes</span>
+            <h2>Environmental & Economic Impact at Scale</h2>
+            <p class="section-lead">Every 10,000 hectares transitioned to AWD delivers measurable climate action, massive freshwater savings, and lower operating costs for farmers.</p>
+
+            <div class="grid-3">
+                <div class="impact-item">
+                    <h3>Climate Action</h3>
+                    <p>Cuts methane emissions from rice cultivation by up to 50%, directly supporting corporate net-zero targets and India's Paris Agreement commitments.</p>
+                </div>
+                <div class="impact-item">
+                    <h3>40 Billion Litres Saved</h3>
+                    <p>Per 10,000 hectares—equivalent to 110 million litres per day for a full year, or 10 months of water supply for a city of 10 lakh people.</p>
+                </div>
+                <div class="impact-item">
+                    <h3>Sustainable Farming</h3>
+                    <p>Lowers pumping and irrigation costs by 20–25% while promoting responsible straw management and ending straw burning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Conversion Banner -->
+    <section class="cta-band">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <h2>Ready to Launch an AWD Project?</h2>
+                <p>Partner with Krishi Prakriti to reduce water usage, lower farming costs, and generate verified carbon credits across your agricultural network.</p>
+            </div>
+            <a href="contact.html" class="btn-primary">Partner With Us</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 KRISHI PRAKRITI. Sustainable Agriculture & Water Management.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Prakriti</title>
+    <style>
+        /* Base & Reset */
+        :root {
+            --primary: #2e7d32; 
+            --primary-light: #60ad5e;
+            --dark: #1b5e20;
+            --text: #333;
+            --bg: #f9fbf9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            min-height: 100vh; /* Covers full page height on both mobile and desktop */
+            margin: 0;
+            background: linear-gradient(#CFE3F1, #84A4E9);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth; 
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        /* Navbar - Desktop & Mobile Friendly */
+        nav { 
+            background: #fff; 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        nav h1 { color: var(--primary); font-size: 1.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; white-space: nowrap; margin: 0; }
+        
+        .heading1 {
+            color: var(--primary);
+            padding: 1rem 5%;
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 800;
+            white-space: nowrap;
+            margin: 0;
+        }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 1rem; 
+            align-items: center; 
+        }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; transition: color 0.3s; font-size: 1rem; white-space: nowrap; }
+        .nav-links a:hover { color: var(--primary); }
+        .login-btn { background: var(--primary); color: white !important; padding: 8px 24px; border-radius: 30px; transition: background 0.3s; }
+        .login-btn:hover { background: var(--dark); }
+        
+        /* Language Selector */
+        .lang-selector select { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--primary); background: #f4f6f4; color: var(--dark); font-weight: bold; outline: none; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+        .lang-selector select:hover { background: #e8f5e9; }
+
+        /* --- Mobile Navbar Responsive CSS --- */
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                padding: .4rem;
+            }
+            .nav-links {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 5px; 
+                -ms-overflow-style: none;  
+                scrollbar-width: none;  
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+        }
+
+        /* Global Section Titles */
+        .section-title { font-size: 2.5rem; color: var(--dark); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+
+        /* 1. Services Section (Slider) */
+        .services-section {
+            padding: 4rem 0; 
+            background-image: url('flow.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+        } 
+        
+        .slider-container {
+            position: relative;
+            width: 90%;
+            max-width: 1400px;
+            height: 60vh;
+            min-height: 360px;
+            max-height: 620px;
+            margin: 0 auto;
+            overflow: hidden;
+            background: #000;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .slide { 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%; 
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            text-align: center; 
+            color: white;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            cursor: pointer;
+        }
+        .slide.active { opacity: 1; z-index: 1; }
+        .slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); z-index: -1; }
+        .slide-content { z-index: 2; padding: 0 50px; }
+        .slide-content h2 { font-size: 2rem; margin-bottom: 10px; font-weight: 700; text-transform: capitalize; }
+        .slide-content p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+        
+        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); color: white; border: none; font-size: 2rem; padding: 15px 20px; cursor: pointer; z-index: 10; transition: 0.3s; user-select: none; }
+        .slider-arrow:hover { background: var(--primary); }
+        .arrow-prev { left: 0; border-radius: 0 5px 5px 0; }
+        .arrow-next { right: 0; border-radius: 5px 0 0 5px; }
+        .slider-nav { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 12px; }
+        .dot { width: 14px; height: 14px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: background 0.3s; }
+        .dot.active, .dot:hover { background: var(--primary-light); }
+
+        /* 2. About Us Section */
+        .about-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; }
+        .about-content { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
+        .about-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
+        .about-content p:last-child { margin-bottom: 0; }
+        
+        /* Mission and Vision Styles */
+        .mission-vision-wrapper { padding: 2rem; margin-bottom: 2rem; justify-content: center; }
+        .mv-card { background: white; flex: 1; min-width: 0; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; border-bottom: 5px solid var(--primary); transition: transform 0.3s ease; }
+        .mv-card:hover { transform: translateY(-5px); }
+        .mv-card h3 { color: var(--dark); font-size: 1.6rem; text-align: center; margin-bottom: 1rem; letter-spacing: 1px; }
+        .mv-card p { font-size: 1.15rem; color: #555; margin-bottom: 1rem; }
+        .mv-card p:last-child { margin-bottom: 0; }
+
+        .gallery-section h2 {
+            padding: 1rem 5%;
+            margin: 2rem;
+        }
+
+        .image-row {
+            display: flex;
+            gap: 1.5%;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1400px;
+            margin: 1.5rem auto 0;
+        }
+
+        .img-card {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover animation */
+        .img-card img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+            border: 2px solid var(--primary-light);
+        }
+
+        /* Partner Section */
+        .partner-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; background: #82ABE0; border-radius: 12px; }
+        .partner-content { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
+        .partner-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
+        .partner-content p:last-child { margin-bottom: 0; }
+       
+        /* 4. App Showcase Section */
+        .app-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('flow.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            color: white;
+            padding: 5rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+         
+        .app-text { flex: 1; min-width: 280px; max-width: 600px; }
+        .app-text h2 { font-size: 2.8rem; margin-bottom: 1.2rem; line-height: 1.2; }
+        .app-text p { font-size: 1.1rem; margin-bottom: 2rem; color: #e8f5e9; }
+        .app-features { list-style: none; margin-bottom: 2.5rem; }
+        .app-features li { 
+            margin-bottom: 1.2rem; 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 12px; 
+            font-size: 1.05rem; 
+        }
+
+        .app-features li::before { 
+            content: '✓'; 
+            color: #FFFFFF; 
+            font-weight: bold; 
+            font-size: 1.3rem; 
+            flex-shrink: 0;
+            margin-top: -2px;
+        }
+
+        .app-features li strong {
+            flex-shrink: 0;
+            width: 150px;
+        }
+
+        .app-features li span {
+            flex: 1;
+        }
+        .download-btn { display: inline-block; padding: 14px 35px; background: white; color: var(--primary); text-decoration: none; font-weight: bold; border-radius: 30px; transition: all 0.3s; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .download-btn:hover { background: #e8f5e9; transform: translateY(-3px); }
+        
+        /* CSS Phone Mockup */
+        .app-visual { flex: 1; min-width: 260px; display: flex; justify-content: center; }
+        .phone-mockup {
+            width: 280px;
+            max-width: 100%;
+            height: 560px;
+            background: #111;
+            border-radius: 40px;
+            border: 14px solid #222;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #222; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 10; }
+        .phone-screen { 
+            width: 100%; 
+            height: 100%; 
+            background: #000; 
+            padding-top: 25px;
+            display: flex; 
+            overflow: hidden; 
+        }
+
+        .app-screenshot {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* AWD Section with Parallax Background */
+        .awd-section {
+            background-image: url('awdback.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 3rem 2%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .awd-content {
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 95%;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Impact Section Layout */
+        .impact-section {
+            display: flex;
+            background: linear-gradient(#1F3C4E, #294F60);
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 3.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3.5rem 2rem;
+            border-radius: 12px;
+            text-align: left;
+            gap: 3rem;
+        }
+
+        .impact-left {
+            flex: 1;
+        }
+
+        .impact-left h3 {
+            padding: 1rem;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            color: #ffffff;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .impact-right {
+            flex: 1.2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .impact-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .impact-icon {
+            width: 70px;
+            height: 70px;
+            background: #849c63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            font-size: 2rem; 
+            color: white;
+        }
+
+        .impact-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .impact-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #29b6f6;
+            margin: 5px 0;
+            line-height: 1;
+        }
+
+        .impact-text {
+            font-size: 0.95rem;
+            color: #e8f5e9;
+            line-height: 1.4;
+            text-indent: 0;
+            text-align: center;
+        }
+
+        .awd-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .awd-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #e8f5e9;
+            text-align: justify;
+            margin-top: 1.15rem;
+        }
+        
+        /* --- 7 Images Gallery Section --- */
+        .gallery-section {
+            padding: 2rem 5%;
+            text-align: center;
+            line-height: 1.6;
+            background-color: #1c2e0e; 
+            background-image: url('back02.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+        }
+        
+        /* Enhanced Footer & Contact Us */
+        .site-footer {
+            background: #111;
+            color: #ddd;
+            padding: 4rem 5% 1.5rem;
+            margin-top: 0rem;
+        }
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid #333;
+            padding-bottom: 2rem;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        .footer-section h3 {
+            color: var(--primary-light);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #aaa;
+        }
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-section ul li a:hover {
+            color: var(--primary-light);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        /* --- Responsive Fixes for Tablet & Mobile Backgrounds & Images --- */
+        @media (max-width: 1024px) {
+            /* Prevents zoomed/broken background images on mobile browsers (iOS/Android) */
+            .services-section,
+            .awd-section,
+            .app-section {
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .impact-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+            .impact-left h3 {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+            }
+            .impact-right {
+                grid-template-columns: 1fr 1fr;
+                width: 100%;
+            }
+            .awd-content {
+                padding: 1.5rem;
+            }
+            .mission-vision-wrapper {
+                padding: 0.5rem 0;
+            }
+            .mv-card {
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-section {
+                padding: 2rem 0;
+            }
+            .slider-container {
+                width: 94%;
+                height: 48vh;
+                min-height: 300px;
+            }
+            .slide-content {
+                padding: 0 36px;
+            }
+            .slide-content h2 {
+                font-size: 1.4rem;
+            }
+            .slide-content p {
+                font-size: 0.95rem;
+            }
+            .slider-arrow {
+                font-size: 1.4rem;
+                padding: 10px 12px;
+            }
+            .image-row {
+                gap: 1%;
+            }
+            .img-card img {
+                border-radius: 4px;
+            }
+            .about-section,
+            .partner-section {
+                max-width: 95%;
+                padding: 2.5rem 4%;
+            }
+            .app-text h2 {
+                font-size: 2rem;
+            }
+            .app-features li {
+                flex-wrap: wrap;
+            }
+            .app-features li strong {
+                width: auto;
+            }
+            .phone-mockup {
+                width: 240px;
+                height: 480px;
+                border-width: 10px;
+                border-radius: 32px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .impact-right {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body id="home">
+
+    <h1 class="heading1">Krishi Prakriti</h1>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <div class="dropdown">
+                <a href="#" class="dropbtn">Services ▾</a>
+                <div class="dropdown-content">
+                    <a href="awd.html">AWD</a>
+                    <a href="waste.html">Agricultural Waste Management</a>
+                    <a href="app.html">Crop Health Monitoring</a>
+                    <a href="drone.html">Drone Service</a>
+                </div>
+            </div>
+            
+            <a href="#about">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            
+            <div class="lang-selector">
+                <select id="language" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Services Section -->
+    <section class="services-section" id="services">
+        <div class="slider-container">
+            <!-- Slide 0 -->
+            <div class="slide active" style="background-image: url('images/1st.webp');" onclick="window.location.href='awd.html'">
+                <div class="slide-content">
+                    <h2>Sustainable Agriculture</h2>
+                    <p>Building a sustainable India through innovation and climate action. <br> Covering Alternate Wetting and Drying (AWD) and Agricultural Waste Management.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 1 -->
+            <div class="slide" style="background-image: url('images/2nd.webp');" onclick="window.location.href='app.html'">
+                <div class="slide-content">
+                    <h2>AI Based Application for Crop Health Monitoring</h2>
+                    <p>Crop disease detection<br>Hazard alerts<br>Weather forecasting <br>AI assistant.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('images/4th.webp');" onclick="window.location.href='drone.html'">
+                <div class="slide-content">
+                    <h2>Drone Technology</h2>
+                    <p>Promotes drone technology for precision spraying of pesticides and fertilisers, enabling targeted and efficient farm input application.</p>
+                </div>
+            </div>
+            
+            <!-- Arrow Buttons -->
+            <button class="slider-arrow arrow-prev" onclick="changeSlide(-1)">❮</button>
+            <button class="slider-arrow arrow-next" onclick="changeSlide(1)">❯</button>
+            <div class="slider-nav">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWD Section -->
+    <section class="awd-section" id="awd">
+        <div class="awd-content">
+            <h2>Alternate Wetting and Drying (AWD)</h2>
+            <p>Alternate Wetting and Drying (AWD)
+KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a climate-smart rice cultivation technique that conserves water, reduces methane emissions, and minimizes the environmental footprint of paddy farming.</p>
+            <p>By optimizing irrigation practices and avoiding continuous flooding, AWD helps conserve valuable water resources, reduce greenhouse gas emissions, improve water-use efficiency, and strengthen climate resilience.</p>
+            <p>Through farmer engagement and sustainable field practices, we aim to transform rice cultivation into a more resource-efficient and climate-friendly agricultural system while creating opportunities for high-integrity carbon credits and additional farmer income.</p>
+
+            <div class="impact-section">
+                <div class="impact-left">
+                    <h3>Environmental and<br>social impacts</h3>
+                </div>
+                <div class="impact-right">
+                    <!-- Stat 1 -->
+                    <div class="impact-card">
+                        <div class="impact-icon"><img src="pics/awd1.png" alt="GHG"></div>
+                        <div class="impact-num">0.1M</div>
+                        <div class="impact-text">tonnes of GHG<br>reductions/year<br>Will happen</div>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="impact-card">
+                        <div class="impact-icon"><img src="pics/awd2.png" alt="Water"></div>
+                        <div class="impact-num">4B</div>
+                        <div class="impact-text">liters of water will<br>save/1000ha/season</div>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="impact-card">
+                        <div class="impact-icon"><img src="pics/awd3.png" alt="Youth"></div>
+                        <div class="impact-num">1K+</div>
+                        <div class="impact-text">youth<br>employment/10000ha</div>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="impact-card">
+                        <div class="impact-icon"><img src="pics/awd4.png" alt="Women"></div>
+                        <div class="impact-num">100+</div>
+                        <div class="impact-text">women<br>empowerment/1000ha</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Us Section -->
+    <section class="about-section" id="about">
+        <h2 class="section-title">About Us</h2>
+        <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
+        
+        <div class="about-content">
+            <p><strong>KRISHI PRAKRITI</strong> is an Agri-Tech initiative, we are committed to transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
+            <p>We work across multiple areas of agricultural development, including sustainable rice cultivation, agricultural waste management, carbon project development, drone technology, IoT-based monitoring, post-harvest management, cold storage design, and digital solutions for agricultural organizations.</p>
+        </div>
+    </section>
+
+    <section class="partner-section" id="partner">
+        <h2 class="section-title">PARTNER WITH US</h2>
+        <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Let's Collaborate to Create a Sustainable Agricultural Future.</h2>
+        <div class="partner-content">
+            <p>At <strong>KRISHI PRAKRITI</strong>, we believe that collaboration is the foundation of innovation and sustainable development. We welcome partnerships with organizations, institutions, businesses, investors, researchers, and individuals who share our vision of transforming agriculture through technology, sustainability, and inclusive growth.</p>
+            <p>We are committed to building strong partnerships that turn innovative ideas into practical solutions, create economic opportunities for rural communities, empower farmers, and contribute to global sustainability.</p>
+        </div>
+    </section>
+
+    <!-- 7 Images Gallery & Mission/Vision Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="mission-vision-wrapper">
+            <!-- Mission Card -->
+            <div class="mv-card">
+                <h3>Our Mission</h3>
+                <p>Our mission goes beyond transforming agriculture; it is about transforming lives, restoring our relationship with nature, and creating a sustainable future for generations to come.</p>
+                <p>Through innovation, collaboration, and collective action, we strive to turn today's agricultural challenges into tomorrow's opportunities, making sustainability not just a global goal, but a reality on the ground.</p>
+            </div>
+            <br>
+            <!-- Vision Card -->
+            <div class="mv-card">
+                <h3>Our Vision</h3>
+                <p style="font-size: 1.15rem; color: var(--dark-text); font-style: italic;">"To build a sustainable, technology-enabled, and economically inclusive agricultural ecosystem. We envision a future where innovation reaches every farmer and rural community, natural resources are responsibly managed, agricultural emissions are reduced, and economic opportunities are accessible to all.</p>
+                <p style="font-size: 1.15rem; color: var(--dark-text); font-style: italic;">Our vision is to translate the United Nations Sustainable Development Goals (SDGs) into meaningful, measurable action through innovative agricultural initiatives that empower communities, protect the environment, and build a more sustainable globe."</p>
+            
+                <h3 style="color: black; margin-top: 1.5rem;">Contributing to the UN Sustainable Development Goals</h3>
+                
+                <div class="image-row">
+                    <div class="img-card"><img src="pics/Picture1.png" alt="Image 1"></div>
+                    <div class="img-card"><img src="pics/Picture2.png" alt="Image 2"></div>
+                    <div class="img-card"><img src="pics/Picture3.png" alt="Image 3"></div>
+                    <div class="img-card"><img src="pics/Picture4.png" alt="Image 4"></div>
+                    <div class="img-card"><img src="pics/Picture5.png" alt="Image 5"></div>
+                    <div class="img-card"><img src="pics/Picture6.png" alt="Image 6"></div>
+                    <div class="img-card"><img src="pics/Picture7.png" alt="Image 7"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. App Showcase Section -->
+    <section class="app-section" id="app">
+        <div class="app-text">
+            <h2>Instant Crop Disease Detection</h2>
+            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyses images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
+            <ul class="app-features">
+                <li>
+                    <strong>Instant Disease Detection:</strong>  
+                    <span>AI/ML-powered image analysis enables farmers to identify crop diseases and abnormalities quickly using smartphone images.</span>
+                </li>
+                <li>
+                    <strong>AI-Based Diagnosis:</strong> 
+                    <span>Trained on crop-specific datasets to recognize common diseases, including Alternaria, Powdery Mildew, Bacterial Wilt, and other major crop infections.</span>
+                </li>
+                <li>
+                    <strong>Smart Treatment Recommendations:</strong> 
+                    <span>Provides disease-specific remedies and crop management suggestions to support timely and informed decision-making.</span>
+                </li>
+            </ul>
+            <a href="#download" class="download-btn">Explore App Features</a>
+        </div>
+        
+        <div class="app-visual">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <img src="appimg.webp" alt="Krishi Prakriti App Screenshot" class="app-screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-container">
+            <!-- Brand & About -->
+            <div class="footer-section">
+                <h3>Krishi Prakriti</h3>
+                <p>Transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
+            </div>
+            
+            <!-- Quick Links & Services -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="column-count: 2; column-gap: 15px;">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Sustainability Goals</a></li>
+                    <li><a href="awd.html">AWD</a></li>
+                    <li><a href="waste.html">Agricultural Waste Management</a></li>
+                    <li><a href="app.html">Crop Health Monitoring</a></li>
+                    <li><a href="drone.html">Drone Services</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Details -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>📍 Indian Institute of Technology Kharagpur, West Bengal</li>
+                    <li>📞 +91 99999 99999</li>
+                    <li>✉️ info@krishiprakriti.com</li>
+                    <li>🌐 www.krishiprakriti.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>© 2026 Krishi Prakriti. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // --- Slider Logic ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let slideTimer;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            slideIndex = (n + slides.length) % slides.length; 
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function currentSlide(n) { showSlide(n); resetTimer(); }
+        function changeSlide(step) { showSlide(slideIndex + step); resetTimer(); }
+        function autoNextSlide() { showSlide(slideIndex + 1); }
+        function startTimer() { slideTimer = setInterval(autoNextSlide, 5000); }
+        function resetTimer() { clearInterval(slideTimer); startTimer(); }
+        startTimer();
+
+        function changeLanguage() {
+            const lang = document.getElementById("language").value;
+            console.log("Language switched to: " + lang);
+        }
+    </script>
+</body>
+</html>
