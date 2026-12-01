@@ -55,39 +55,45 @@
         }
 
         /* --- Sticky Top Navigation --- */
-        .navbar {
+       .navbar {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(250, 248, 245, 0.92);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
             width: 100%;
         }
+
+
+.heading1 {
+    font-family: 'Fraunces', serif;
+    color: #2e7d32;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin: 0;
+    text-decoration: none;
+}
+
 
         .nav-inner {
             width: 100%;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 1.1rem 3rem;
+            padding: 1rem 3rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .brand-logo {
-            font-family: 'Fraunces', Georgia, serif;
-            font-weight: 700;
-            font-size: 1.3rem;
-            color: var(--brand-dark);
-            text-decoration: none;
-            letter-spacing: 0.03em;
-        }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2.2rem;
+            gap: 2rem;
         }
 
         .nav-links a {
@@ -95,7 +101,7 @@
             color: var(--text-body);
             font-weight: 500;
             font-size: 0.95rem;
-            transition: color 0.2s ease;
+            transition: color 0.2s;
         }
 
         .nav-links a:hover {
@@ -105,6 +111,31 @@
         .nav-home {
             font-weight: 600 !important;
             color: var(--brand-dark) !important;
+        }
+ 
+        /* Language Selector */
+        .lang-selector select { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--primary); background: #f4f6f4; color: var(--dark); font-weight: bold; outline: none; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+        .lang-selector select:hover { background: #e8f5e9; }
+
+        /* --- Mobile Navbar Responsive CSS --- */
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding: 0.75rem 4%;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 4px; 
+                -ms-overflow-style: none;  
+                scrollbar-width: none;  
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
         }
 
         .btn-primary {
@@ -171,7 +202,7 @@
             color: #fde8d8;
             padding: 0.4rem 1.15rem;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.92rem;
             font-weight: 600;
             letter-spacing: 0.07em;
             text-transform: uppercase;
@@ -441,7 +472,7 @@
     <!-- Top Navigation Bar -->
     <nav class="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="brand-logo">KRISHI PRAKRITI</a>
+            <a href="index.html" class="heading1"  >KRISHI PRAKRITI</a>
             <div class="nav-links">
                 <a href="index.html" class="nav-home">Home</a>
                 <a href="#services">Service Area</a>

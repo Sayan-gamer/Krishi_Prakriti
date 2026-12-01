@@ -9,15 +9,17 @@
 <meta name="description" content="Krishi Prakriti is an Indian Agri-Tech initiative driving sustainable farming through Alternate Wetting and Drying (AWD), AI crop disease detection, agricultural waste management, and precision drone services.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://krishiprakriti.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp Previews) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://krishiprakriti.com/">
 <meta property="og:site_name" content="Krishi Prakriti">
 <meta property="og:title" content="Krishi Prakriti">
-<meta property="og:description" content="Transforming Indian agriculture with climate-smart AWD rice farming, AI crop disease detection, agricultural waste management, and drone technology.">
+<meta property="og:description" content="Transforming Indian agriculture with climate-smart AWD farming, AI crop disease detection, agricultural waste management, and drone technology.">
 <meta property="og:image" content="https://krishiprakriti.com/images/1st.webp">
-
 <!-- Structured Data (JSON-LD) for Google Brand Recognition -->
 <script type="application/ld+json">
 {
@@ -62,43 +64,91 @@
         }
         
         /* Navbar - Logo Left, Links Right */
-        nav { 
-            background: #fff; 
-            padding: 0.85rem 5%; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            gap: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-        }
-        .heading1 {
-            color: var(--primary);
-            font-size: 1.65rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 800;
-            white-space: nowrap;
-            margin: 0;
-            text-decoration: none;
-        }
-        
-        .nav-links { 
-            display: flex; 
-            gap: 1.25rem; 
-            align-items: center; 
-        }
-        .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; transition: color 0.3s; font-size: 1rem; white-space: nowrap; }
-        .nav-links a:hover { color: var(--primary); }
-        .login-btn { background: var(--primary); color: white !important; padding: 8px 24px; border-radius: 30px; transition: background 0.3s; }
-        .login-btn:hover { background: var(--dark); }
-        
-        /* Language Selector */
-        .lang-selector select { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--primary); background: #f4f6f4; color: var(--dark); font-weight: bold; outline: none; cursor: pointer; transition: 0.3s; white-space: nowrap; }
-        .lang-selector select:hover { background: #e8f5e9; }
+        /* Navbar - Matched to AWD Page Text Style, Color & Size */
+nav {
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e5ddd0;
+    box-shadow: 0 2px 12px rgba(27, 54, 43, 0.06);
+    padding: 0.9rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
+.heading1 {
+    font-family: 'Fraunces', serif;
+    color: #2e7d32;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin: 0;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+}
+
+.nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    color: #44403c;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.4px;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #1b362b;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #faf8f5;
+    min-width: 220px;
+    border: 1px solid #e5ddd0;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(27, 54, 43, 0.12);
+    overflow: hidden;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    font-family: 'DM Sans', sans-serif;
+    color: #44403c;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 11px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: #f0ebe1;
+    color: #1b362b;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
         /* --- Mobile Navbar Responsive CSS --- */
         @media (max-width: 900px) {
             nav {
@@ -653,7 +703,7 @@
 <body id="home">
 
     <nav>
-        <a href="#home" class="heading1">Krishi Prakriti</a>
+        <a href="#home" class="heading1">KRISHI PRAKRITI</a>
         <div class="nav-links">
             <a href="#home">HOME</a>
             <div class="dropdown">

@@ -4,153 +4,416 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drone Services - KRISHI PRAKRITI</title>
+
+    <!-- Earthy Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --bg-cream: #faf8f5;
+            --bg-sand: #f1ebe1;
+            --bg-card: #ffffff;
+            --border-subtle: #e5ddd0;
+
+            --brand-dark: #1b362b;
+            --brand-sage: #3d6352;
+            --brand-primary: #b85d2b;
+            --brand-hover: #9a4a1f;
+            --brand-tint: #f3ece0;
+
+            --text-heading: #1c1917;
+            --text-body: #44403c;
+            --text-muted: #78716c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', Georgia, serif;
+            color: var(--text-heading);
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+            font-weight: 600;
+        }
+
+        /* --- Sticky Top Navigation --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            width: 100%;
+        }
+
+        .heading1 {
+            font-family: 'Fraunces', serif;
+            color: #2e7d32;
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin: 0;
+            text-decoration: none;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        h1 {
-            color: #2c5e1a; /* Dark green for agricultural theme */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
         }
-        h2 {
-            color: #3a7a22;
-            margin-top: 30px;
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            white-space: nowrap;
         }
-        ul {
-            list-style-type: none;
-            padding-left: 0;
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
         }
-        
-        
-        header {
-            text-align: center;
-            padding: 4rem 2rem;
-            border-bottom: 4px solid var(--water-blue);
-            margin-bottom: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Replaced undefined variable */
-            /* Add your image path here. The linear-gradient creates a readable overlay */
-            background-image: linear-gradient(rgba(255, 255, 255, 0.20), rgba(249, 251, 249, 0.80)), url('drone/title.webp');
+
+        .nav-home {
+            font-weight: 600 !important;
+            color: var(--brand-dark) !important;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--brand-primary);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(184, 93, 43, 0.2);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(184, 93, 43, 0.28);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #faf8f5 !important;
+            border: 1.5px solid rgba(250, 248, 245, 0.45);
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            border-color: #faf8f5;
+        }
+
+        /* --- Full-Width Hero --- */
+        .hero {
+            width: 100%;
+            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.55), rgba(44, 34, 24, 0.62)), url('drone/title.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-        }
-        
-        
-        header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-            line-height: 1.2;
-            letter-spacing: 0.5px;
+            color: #faf8f5;
+            padding: 6.5rem 3rem;
         }
 
-        header .subtitle {
-            color: #381E1E;
-            font-size: 1.2rem;
-            font-weight: 500;
-        }
-        
-        li {
-            background: #f9f9f9;
-            margin-bottom: 15px;
-            padding: 15px;
-            border-left: 4px solid #3a7a22;
-            border-radius: 4px;
-            text-align: justify;
-        }
-        strong {
-            color: #1a1a1a;
-            font-size: 1.1em;
-        }
-        
-        p{
-            text-align: justify;
-            }
-        
-        .book-now-btn {
-            display: table; /* Forces block-level behavior but keeps it tightly wrapped around the text */
-            margin: 20px auto 0; /* 'auto' on left and right automatically centers it */
-            background-color: green;
-            color: white;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+        .hero-inner {
+            max-width: 1360px;
+            margin: 0 auto;
         }
 
-       /* Fixed image CSS */
-       img {
-            max-width: 95%; /* Ensures it doesn't break on small mobile screens */
-            width: 500px;    /* Sets the target width */
-            max-height: 300px;
-            height: auto;
+        .hero h1 {
+            color: #faf8f5;
+            font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+            font-weight: 700;
+            max-width: 860px;
+            margin-bottom: 1.4rem;
+        }
+
+        .hero p {
+            color: #e7e2d8;
+            font-size: 1.12rem;
+            max-width: 820px;
+            margin-bottom: 1.25rem;
+            text-align: justify;
+        }
+
+        .hero p:last-of-type {
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* --- Full-Width Section Band --- */
+        .section-band {
+            width: 100%;
+            padding: 5.5rem 3rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .band-white {
+            background-color: var(--bg-cream);
+        }
+
+        .section-inner {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .section-inner h2 {
+            font-size: clamp(1.9rem, 3vw, 2.5rem);
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Plain Editorial Service Grid --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-item {
+            background: none;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-item h3 {
+            font-size: 1.3rem;
+            color: var(--brand-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-item p {
+            font-size: 1rem;
+            color: var(--text-body);
+            text-align: justify;
+            margin-bottom: 0;
+        }
+
+        /* --- 3-in-1-Row Image Gallery Below Service Texts --- */
+        .service-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 3rem;
+        }
+
+        .service-gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
             display: block;
-            margin: 15px auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Replaced undefined variable */
-            transition: transform 0.3s ease;
-        }
-        
-        img:hover {
-            transform: scale(1.02);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .book-now-btn:hover {
-            background-color: gray;
-            transform: translateY(-2px);
+        .service-gallery img:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(28, 25, 23, 0.1);
         }
-        
+
+        /* --- Bottom CTA Banner --- */
+        .cta-band {
+            width: 100%;
+            background-color: var(--brand-tint);
+            padding: 4rem 3rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            padding: 3rem 3.5rem;
+            border-radius: 22px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 28px rgba(28, 25, 23, 0.04);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cta-text h2 {
+            font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+            color: var(--brand-dark);
+        }
+
+        /* --- Footer --- */
+        footer {
+            width: 100%;
+            background: var(--bg-cream);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.25rem 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 850px) {
+            .nav-inner, .hero, .section-band, .cta-band, footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            .cta-inner {
+                padding: 2rem 1.5rem;
+            }
+            .nav-links a:not(.nav-home):not(.btn-primary) {
+                display: none;
+            }
+            .nav-links {
+                gap: 1.25rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .service-gallery {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Drone Services</h1>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="heading1">KRISHI PRAKRITI</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="#services">Our Services</a>
+                <a href="contact.html" class="btn-primary">Book Service</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Width Hero -->
+    <header class="hero">
+        <div class="hero-inner">
+            <h1>Drone Services</h1>
+            <p><strong>KRISHI PRAKRITI</strong> delivers advanced agricultural drone solutions for precision spraying, crop monitoring, and data-driven farm management. By integrating drone technology, and site-specific application techniques, we help farmers optimise agricultural input utilisation, improve operational efficiency, and promote sustainable crop production.</p>
+            <p>Our services focus on targeted pesticide and fertiliser application, crop growth assessment, and efficient field operations, reducing unnecessary chemical usage and supporting precision-based agricultural practices.</p>
+            <div class="hero-actions">
+                <a href="contact.html" class="btn-primary">Book Service</a>
+                <a href="#services" class="btn-outline-light">Our Services</a>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section class="intro">
-            <p>
-                <strong>KRISHI PRAKRITI</strong> delivers advanced agricultural drone solutions for precision spraying, crop monitoring, and data-driven farm management. By integrating drone technology, and site-specific application techniques, we help farmers optimise agricultural input utilisation, improve operational efficiency, and promote sustainable crop production.
-            </p>
-            <p>
-                Our services focus on targeted pesticide and fertiliser application, crop growth assessment, and efficient field operations, reducing unnecessary chemical usage and supporting precision-based agricultural practices.
-            </p>
-            
-            <a href="#" class="book-now-btn">Book Service</a>
-        </section>
-        
+    <!-- Our Services -->
+    <section id="services" class="section-band band-white">
+        <div class="section-inner">
+            <h2>Our Services</h2>
 
-        <section class="services">
-            <h2>Our Services:</h2>
-            <ul>
-                <li>
-                    <strong>Precision Spraying:</strong> Site-specific pesticide and fertiliser application to minimize input wastage and improve application efficiency.
-                </li>
+            <div class="grid-2">
+                <div class="service-item">
+                    <h3>Precision Spraying</h3>
+                    <p>Site-specific pesticide and fertiliser application to minimize input wastage and improve application efficiency.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Variable-Rate Application</h3>
+                    <p>Targeted application of agricultural inputs based on crop requirements and field variability.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Agricultural Field Mapping</h3>
+                    <p>Drone-based field surveys, spatial data collection, and crop-area assessment.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Resource Optimisation</h3>
+                    <p>Potential reduction in pesticide usage by 40-50% and fertiliser usage by 30-40% compared with conventional application methods, subject to crop, field and application conditions.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Rural Drone Entrepreneurship</h3>
+                    <p>Training and engagement of local youth as agricultural drone operators and service providers.</p>
+                </div>
+            </div>
+
+            <!-- 3 Drone Operation Images -->
+            <div class="service-gallery">
                 <img src="drone/drone1.webp" alt="Drone Operation">
-                <li>
-                    <strong>Variable-Rate Application:</strong> Targeted application of agricultural inputs based on crop requirements and field variability.
-                </li>
-                <li>
-                    <strong>Agricultural Field Mapping:</strong> Drone-based field surveys, spatial data collection, and crop-area assessment.
-                </li>
-                <li>
-                    <strong>Resource Optimisation:</strong> Potential reduction in pesticide usage by 40-50% and fertiliser usage by 30-40% compared with conventional application methods, subject to crop, field and application conditions.
-                </li>
-                
                 <img src="drone/drone2.webp" alt="Drone Operation">
-                <li>
-                    <strong>Rural Drone Entrepreneurship:</strong> Training and engagement of local youth as agricultural drone operators and service providers.
-                </li>
                 <img src="drone/drone3.webp" alt="Drone Operation">
-            </ul>
-        </section>
-    </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Band -->
+    <section class="cta-band">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <h2>Drone Services</h2>
+            </div>
+            <a href="contact.html" class="btn-primary">Book Service</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 KRISHI PRAKRITI.
+    </footer>
 
 </body>
 </html>
