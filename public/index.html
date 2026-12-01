@@ -20,6 +20,7 @@
 <meta property="og:title" content="Krishi Prakriti">
 <meta property="og:description" content="Transforming Indian agriculture with climate-smart AWD farming, AI crop disease detection, agricultural waste management, and drone technology.">
 <meta property="og:image" content="https://krishiprakriti.com/images/1st.webp">
+
 <!-- Structured Data (JSON-LD) for Google Brand Recognition -->
 <script type="application/ld+json">
 {
@@ -46,7 +47,13 @@
             --text: #333;
             --bg: #f9fbf9;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
         body {
             min-height: 100vh;
@@ -60,74 +67,87 @@
 
         img {
             max-width: 100%;
+            height: auto;
             display: block;
         }
         
-        /* Navbar - Logo Left, Links Right */
         /* Navbar - Matched to AWD Page Text Style, Color & Size */
-nav {
-    background: rgba(250, 248, 245, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid #e5ddd0;
-    box-shadow: 0 2px 12px rgba(27, 54, 43, 0.06);
-    padding: 0.9rem 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+        nav {
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5ddd0;
+            box-shadow: 0 2px 12px rgba(27, 54, 43, 0.06);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-.heading1 {
-    font-family: 'Fraunces', serif;
-    color: #2e7d32;
-    font-size: 1.65rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    margin: 0;
-    text-decoration: none;
-}
+        .heading1 {
+            font-family: 'Fraunces', serif;
+            color: #0E5F12;
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin: 0;
+            text-decoration: none;
+        }
 
-.nav-links {
-    display: flex;
-    gap: 1.4rem;
-    align-items: center;
-}
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
 
-.nav-links a {
-    font-family: 'DM Sans', sans-serif;
-    text-decoration: none;
-    color: #44403c;
-    font-weight: 600;
-    font-size: 0.92rem;
-    letter-spacing: 0.4px;
-    transition: color 0.25s ease;
-    white-space: nowrap;
-}
+        .nav-links a {
+            text-decoration: none;
+            color: #44403c;
+            font-weight: 700;
+            align-items: center;
+            font-size: 0.92rem;
+            letter-spacing: 0.2px;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
 
-.nav-links a:hover {
-    color: #1b362b;
-}
+        .nav-links a:hover {
+            color: #1b362b;
+        }
 
-.dropdown {
+        .dropdown {
     position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.dropbtn {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
 .dropdown-content {
     display: none;
     position: absolute;
+    top: 100%;
+    left: 0;
     background-color: #faf8f5;
-    min-width: 220px;
+    min-width: 215px;
+    max-width: calc(100vw - 24px);
     border: 1px solid #e5ddd0;
     border-radius: 8px;
     box-shadow: 0 10px 24px rgba(27, 54, 43, 0.12);
     overflow: hidden;
-    z-index: 10;
+    z-index: 200;
 }
 
 .dropdown-content a {
@@ -138,6 +158,7 @@ nav {
     padding: 11px 16px;
     text-decoration: none;
     display: block;
+    white-space: normal;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -146,32 +167,61 @@ nav {
     color: #1b362b;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown.open .dropdown-content {
     display: block;
 }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+@media (hover: hover) {
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+}
+
         /* --- Mobile Navbar Responsive CSS --- */
         @media (max-width: 900px) {
-            nav {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem;
-                padding: 0.75rem 4%;
-            }
-            .nav-links {
-                width: 100%;
-                justify-content: flex-start;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                -webkit-overflow-scrolling: touch;
-                padding-bottom: 4px; 
-                -ms-overflow-style: none;  
-                scrollbar-width: none;  
-            }
+           @media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.75rem 4%;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: clamp(0.45rem, 2.5vw, 1.2rem);
+        overflow: visible; /* Prevents clipping the dropdown menu */
+        padding-bottom: 2px;
+    }
+    .nav-links > a,
+    .nav-links .dropbtn {
+        font-size: clamp(0.75rem, 3.3vw, 0.92rem);
+        white-space: nowrap;
+    }
+    .dropdown-content {
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 210px;
+        max-width: 75vw;
+    }
+}
             .nav-links::-webkit-scrollbar { display: none; }
         }
 
         /* Global Section Titles */
-        .section-title { font-size: 2.5rem; color: var(--dark); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
 
         /* 1. Services Section (Slider) */
         .services-section {
@@ -187,19 +237,17 @@ nav {
             position: relative;
             width: 90%;
             max-width: 1400px;
-            height: 60vh;
-            min-height: 360px;
-            max-height: 620px;
+            height: clamp(380px, 50vw, 600px);
             margin: 0 auto;
             overflow: hidden;
-            background: #000;
+            background: #111;
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.15);
         }
+
         .slide { 
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%; 
             opacity: 0;
@@ -213,22 +261,81 @@ nav {
             background-position: center center;
             background-repeat: no-repeat;
             cursor: pointer;
+            pointer-events: none;
         }
-        .slide.active { opacity: 1; z-index: 1; }
-        .slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); z-index: -1; }
-        .slide-content { z-index: 2; padding: 0 50px; }
-        .slide-content h2 { font-size: 2rem; margin-bottom: 10px; font-weight: 700; text-transform: capitalize; }
-        .slide-content p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.34);
+            z-index: -1;
+        }
+
+        .slide-content {
+            z-index: 2;
+            padding: 0 60px;
+            max-width: 900px;
+        }
+
+        .slide-content h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
         
-        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); color: white; border: none; font-size: 2rem; padding: 15px 20px; cursor: pointer; z-index: 10; transition: 0.3s; user-select: none; }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.4);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            padding: 15px 20px;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+            user-select: none;
+        }
         .slider-arrow:hover { background: var(--primary); }
         .arrow-prev { left: 0; border-radius: 0 5px 5px 0; }
         .arrow-next { right: 0; border-radius: 5px 0 0 5px; }
-        .slider-nav { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 12px; }
-        .dot { width: 14px; height: 14px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: background 0.3s; }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
         .dot.active, .dot:hover { background: var(--primary-light); }
 
-        /* AWD Section - No Extra Outer Free Space */
+        /* 2. AWD Section */
         .awd-section {
             background-image: url('awdback.webp');
             background-repeat: no-repeat;
@@ -242,7 +349,7 @@ nav {
         }
 
         .awd-content {
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(0, 0, 0, 0.38);
             color: white;
             padding: 2.5rem 5%;
             border-radius: 0;
@@ -313,8 +420,9 @@ nav {
         }
 
         .impact-icon {
-            width: 70px;
-            height: 70px;
+            width: 72px;
+            height: 72px;
+            flex-shrink: 0;
             background: #849c63;
             display: flex;
             align-items: center;
@@ -329,7 +437,7 @@ nav {
         .impact-icon img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
         }
 
         .impact-num {
@@ -348,7 +456,7 @@ nav {
             text-align: center;
         }
 
-        /* App Showcase Section (Placed Directly After AWD) */
+        /* 3. App Showcase Section */
         .app-section {
             background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('flow.webp');
             background-repeat: no-repeat;
@@ -360,14 +468,28 @@ nav {
             display: flex;
             align-items: center;
             justify-content: space-between; 
-            flex-wrap: wrap;
             gap: 3rem;
         }
          
-        .app-text { flex: 1; min-width: 280px; max-width: 600px; }
-        .app-text h2 { font-size: 2.8rem; margin-bottom: 1.2rem; line-height: 1.2; }
-        .app-text p { font-size: 1.1rem; margin-bottom: 2rem; color: #e8f5e9; }
-        .app-features { list-style: none; margin-bottom: 2.5rem; }
+        .app-text {
+            flex: 1.1;
+            min-width: 0;
+            max-width: 650px;
+        }
+        .app-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+        .app-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #e8f5e9;
+        }
+        .app-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
         .app-features li { 
             margin-bottom: 1.2rem; 
             display: flex; 
@@ -393,154 +515,159 @@ nav {
         .app-features li span {
             flex: 1;
         }
-        .download-btn { display: inline-block; padding: 14px 35px; background: white; color: var(--primary); text-decoration: none; font-weight: bold; border-radius: 30px; transition: all 0.3s; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .download-btn:hover { background: #e8f5e9; transform: translateY(-3px); }
+
+        .download-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .download-btn:hover {
+            background: #e8f5e9;
+            transform: translateY(-3px);
+        }
         
         /* CSS Phone Mockup */
-        .app-visual { flex: 1; min-width: 260px; display: flex; justify-content: center; }
+        .app-visual {
+            flex: 0.9;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         .phone-mockup {
             width: 280px;
             max-width: 100%;
-            height: 560px;
+            aspect-ratio: 1 / 2;
             background: #111;
             border-radius: 40px;
-            border: 14px solid #222;
+            border: 12px solid #222;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
-        .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #222; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 10; }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 42%;
+            height: 22px;
+            background: #222;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 10;
+        }
+
         .phone-screen { 
             width: 100%; 
             height: 100%; 
             background: #000; 
-            padding-top: 25px;
-            display: flex; 
+            padding-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden; 
         }
 
         .app-screenshot {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            border-bottom-left-radius: 25px;
-            border-bottom-right-radius: 25px;
+            object-fit: contain;
+            object-position: center center;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
         }
 
-        /* 2. About Us Section */
-.about-section {
-    width: 100%;
-    min-height: 100vh; /* Use 500px–600px instead if you want a banner rather than a full screen */
-    
-    /* Dark overlay + background image */
-    background-image: 
-        linear-gradient(rgba(20, 40, 30, 0.1), rgba(15, 23, 42, .2)),
-        url('back04.jpeg');
-    
-    background-size: cover;         /* Scales image to fill the entire area without stretching */
-    background-position: center;    /* Keeps the focal point centered */
-    background-repeat: no-repeat;   /* Prevents tiling */
-    
-    /* Center inner content */
-    
-    align-items: center;
-    justify-content: center;
-    padding: 5rem 2rem;
-    color: #ffffff;
-}
-
-/* Optional: Keep inner text constrained while the background stays full-width */
-.about-inner {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-        .about-content { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
-        .about-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
-        .about-content p:last-child { margin-bottom: 0; }
-        
-        /* Partner Section */
-        .partner-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto 2rem; text-align: center; background: #82ABE0; border-radius: 12px; }
-        .partner-content { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
-        .partner-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
-        .partner-content p:last-child { margin-bottom: 0; }
-
-        /* Mission and Vision Styles */
-        .mission-vision-wrapper { padding: 2rem; margin-bottom: 2rem; justify-content: center; }
-        .mv-card { background: white; flex: 1; min-width: 0; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; border-bottom: 5px solid var(--primary); transition: transform 0.3s ease; }
-        .mv-card:hover { transform: translateY(-5px); }
-        .mv-card h3 { color: var(--dark); font-size: 1.6rem; text-align: center; margin-bottom: 1rem; letter-spacing: 1px; }
-        .mv-card p { font-size: 1.15rem; color: #555; margin-bottom: 1rem; }
-        .mv-card p:last-child { margin-bottom: 0; }
-
-        .gallery-section h2 {
-            padding: 1rem 5%;
-            margin: 2rem;
-        }
-
-        .image-row {
-            display: flex;
-            gap: 1.5%;
-            justify-content: space-between;
-            align-items: center;
+        /* 4. About Us Section */
+        .about-section {
             width: 100%;
-            max-width: 1400px;
-            margin: 1.5rem auto 0;
+            background-image: 
+                linear-gradient(rgba(20, 40, 30, 0.22), rgba(15, 23, 42, 0.28)),
+                url('back03.webp');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 5rem 5%;
+            color: #ffffff;
         }
 
-        .img-card {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            justify-content: center;
+        .about-subtitle {
+            color: #ffffff;
+            font-size: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            line-height: 1.35;
         }
 
-        .img-card img {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-            aspect-ratio: 1 / 1;
+        .about-content {
+            background: white;
+            padding: 2rem;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: justify;
+            max-width: 1200px;
+            margin: 0 auto;
         }
-
-        .img-card img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
-            border: 2px solid var(--primary-light);
+        .about-content p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 1.5rem;
         }
-
-        .dropdown {
-            position: relative;
-        }
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #f9f9f9;
-            min-width: 180px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 10;
-        }
-        .dropdown-content a {
-            color: #333;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-        }
-        .dropdown-content a:hover {
-            background-color: #ddd;
-        }
-        .dropdown:hover .dropdown-content {
-            display: block;
+        .about-content p:last-child {
+            margin-bottom: 0;
         }
         
-        /* --- 7 Images Gallery Section --- */
+        /* 5. Partner Section */
+        .partner-section {
+            padding: 4rem 5%;
+            max-width: 90%;
+            margin: 2rem auto;
+            text-align: center;
+            background: #82ABE0;
+            border-radius: 12px;
+        }
+
+        .partner-subtitle {
+            color: #ffffff;
+            font-size: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .partner-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            text-align: justify;
+        }
+        .partner-content p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        .partner-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 6. Gallery & Mission/Vision Section */
         .gallery-section {
-            padding: 2rem 5%;
+            padding: 3rem 5%;
             text-align: center;
             line-height: 1.6;
             background-color: #1c2e0e; 
@@ -548,6 +675,71 @@ nav {
             background-repeat: no-repeat;
             background-position: center center;
             background-size: cover;
+        }
+
+        .mission-vision-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .mv-card {
+            background: white;
+            width: 100%;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            text-align: justify;
+            border-bottom: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+        .mv-card:hover { transform: translateY(-5px); }
+        .mv-card h3 {
+            color: var(--dark);
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        .mv-card p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .mv-card p:last-child { margin-bottom: 0; }
+
+        .image-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 1.4%;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1300px;
+            margin: 1.5rem auto 0;
+        }
+
+        .img-card {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .img-card img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+            outline: 2px solid var(--primary-light);
         }
         
         /* Enhanced Footer & Contact Us */
@@ -613,7 +805,18 @@ nav {
         @media (max-width: 1024px) {
             .services-section,
             .awd-section,
-            .app-section {
+            .app-section,
+            .about-section {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Prevent iOS Safari fixed-background zoom issue on any touch device */
+        @supports (-webkit-touch-callout: none) {
+            .services-section,
+            .awd-section,
+            .app-section,
+            .about-section {
                 background-attachment: scroll;
             }
         }
@@ -635,46 +838,62 @@ nav {
             .awd-content {
                 padding: 2rem 4%;
             }
-            .mission-vision-wrapper {
-                padding: 0.5rem 0;
+            .app-section {
+                flex-direction: column;
+                padding: 3rem 5%;
+                gap: 2.2rem;
+            }
+            .app-text {
+                max-width: 100%;
+            }
+            .app-visual {
+                width: 100%;
             }
             .mv-card {
-                padding: 1.25rem;
+                padding: 1.5rem;
             }
         }
 
         @media (max-width: 600px) {
+            .section-title {
+                font-size: 1.9rem;
+                margin-bottom: 1.2rem;
+            }
             .services-section {
-                padding: 2rem 0;
+                padding: 1.75rem 0;
             }
             .slider-container {
                 width: 94%;
-                height: 48vh;
-                min-height: 300px;
+                height: clamp(240px, 56vw, 340px);
+                border-radius: 12px;
             }
             .slide-content {
-                padding: 0 36px;
+                padding: 0 38px;
             }
             .slide-content h2 {
-                font-size: 1.4rem;
+                font-size: 1.25rem;
+                margin-bottom: 6px;
             }
             .slide-content p {
-                font-size: 0.95rem;
+                font-size: 0.9rem;
+                line-height: 1.4;
             }
             .slider-arrow {
-                font-size: 1.4rem;
-                padding: 10px 12px;
+                font-size: 1.3rem;
+                padding: 8px 11px;
             }
-            .image-row {
-                gap: 1%;
+            .slider-nav {
+                bottom: 12px;
+                gap: 8px;
             }
-            .img-card img {
-                border-radius: 4px;
+            .dot {
+                width: 10px;
+                height: 10px;
             }
-            .about-section,
-            .partner-section {
-                max-width: 95%;
-                padding: 2.5rem 4%;
+            .impact-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 12px;
             }
             .app-text h2 {
                 font-size: 2rem;
@@ -686,10 +905,38 @@ nav {
                 width: auto;
             }
             .phone-mockup {
-                width: 240px;
-                height: 480px;
-                border-width: 10px;
+                width: min(240px, 72vw);
+                border-width: 9px;
                 border-radius: 32px;
+            }
+            .about-section {
+                width: 100%;
+                padding: 3rem 4%;
+            }
+            .about-subtitle,
+            .partner-subtitle {
+                font-size: 1.35rem;
+                margin-bottom: 1.25rem;
+            }
+            .about-content,
+            .partner-content {
+                padding: 1.25rem;
+            }
+            .partner-section {
+                max-width: 94%;
+                padding: 2.5rem 4%;
+            }
+            .gallery-section {
+                padding: 2rem 3%;
+            }
+            .mv-card {
+                padding: 1.25rem 0.9rem;
+            }
+            .image-row {
+                gap: 1%;
+            }
+            .img-card img {
+                border-radius: 4px;
             }
         }
 
@@ -703,7 +950,7 @@ nav {
 <body id="home">
 
     <nav>
-        <a href="#home" class="heading1">KRISHI PRAKRITI</a>
+        <h1 href="#home" class="heading1">KRISHI PRAKRITI</h1>
         <div class="nav-links">
             <a href="#home">HOME</a>
             <div class="dropdown">
@@ -718,8 +965,6 @@ nav {
             
             <a href="#about">ABOUT US</a>
             <a href="contact.html">CONTACT US</a>
-            
-
         </div>
     </nav>
 
@@ -776,25 +1021,25 @@ nav {
                 <div class="impact-right">
                     <!-- Stat 1 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd1.png" alt="GHG"></div>
+                        <div class="impact-icon"><img src="pics/awd1.webp" alt="GHG"></div>
                         <div class="impact-num">0.1M</div>
                         <div class="impact-text">tonnes of GHG<br>reductions/year<br>Will happen</div>
                     </div>
                     <!-- Stat 2 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd2.png" alt="Water"></div>
+                        <div class="impact-icon"><img src="pics/awd2.webp" alt="Water"></div>
                         <div class="impact-num">4B</div>
                         <div class="impact-text">liters of water will<br>save/1000ha/season</div>
                     </div>
                     <!-- Stat 3 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd3.png" alt="Youth"></div>
+                        <div class="impact-icon"><img src="pics/awd3.webp" alt="Youth"></div>
                         <div class="impact-num">1K+</div>
                         <div class="impact-text">youth<br>employment/10000ha</div>
                     </div>
                     <!-- Stat 4 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd4.png" alt="Women"></div>
+                        <div class="impact-icon"><img src="pics/awd4.webp" alt="Women"></div>
                         <div class="impact-num">100+</div>
                         <div class="impact-text">women<br>empowerment/1000ha</div>
                     </div>
@@ -837,7 +1082,7 @@ nav {
     <!-- 4. About Us Section -->
     <section class="about-section" id="about">
         <h2 class="section-title" style="color: white">About Us</h2>
-        <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
+        <h2 class="about-subtitle">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
         
         <div class="about-content">
             <p><strong>KRISHI PRAKRITI</strong> is an Agri-Tech initiative, we are committed to transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
@@ -848,7 +1093,7 @@ nav {
     <!-- 5. Partner Section -->
     <section class="partner-section" id="partner">
         <h2 class="section-title">PARTNER WITH US</h2>
-        <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Let's Collaborate to Create a Sustainable Agricultural Future.</h2>
+        <h2 class="partner-subtitle">Let's Collaborate to Create a Sustainable Agricultural Future.</h2>
         <div class="partner-content">
             <p>At <strong>KRISHI PRAKRITI</strong>, we believe that collaboration is the foundation of innovation and sustainable development. We welcome partnerships with organizations, institutions, businesses, investors, researchers, and individuals who share our vision of transforming agriculture through technology, sustainability, and inclusive growth.</p>
             <p>We are committed to building strong partnerships that turn innovative ideas into practical solutions, create economic opportunities for rural communities, empower farmers, and contribute to global sustainability.</p>
@@ -874,13 +1119,13 @@ nav {
                 <h3 style="color: black; margin-top: 1.5rem;">Contributing to the UN Sustainable Development Goals</h3>
                 
                 <div class="image-row">
-                    <div class="img-card"><img src="pics/Picture1.png" alt="Image 1"></div>
-                    <div class="img-card"><img src="pics/Picture2.png" alt="Image 2"></div>
-                    <div class="img-card"><img src="pics/Picture3.png" alt="Image 3"></div>
-                    <div class="img-card"><img src="pics/Picture4.png" alt="Image 4"></div>
-                    <div class="img-card"><img src="pics/Picture5.png" alt="Image 5"></div>
-                    <div class="img-card"><img src="pics/Picture6.png" alt="Image 6"></div>
-                    <div class="img-card"><img src="pics/Picture7.png" alt="Image 7"></div>
+                    <div class="img-card"><img src="pics/Picture1.webp" alt="SDG 1"></div>
+                    <div class="img-card"><img src="pics/Picture2.webp" alt="SDG 2"></div>
+                    <div class="img-card"><img src="pics/Picture3.webp" alt="SDG 3"></div>
+                    <div class="img-card"><img src="pics/Picture4.webp" alt="SDG 4"></div>
+                    <div class="img-card"><img src="pics/Picture5.webp" alt="SDG 5"></div>
+                    <div class="img-card"><img src="pics/Picture6.webp" alt="SDG 6"></div>
+                    <div class="img-card"><img src="pics/Picture7.webp" alt="SDG 7"></div>
                 </div>
             </div>
         </div>
@@ -913,8 +1158,7 @@ nav {
                 <h3>Contact Us</h3>
                 <ul>
                     <li>📍 Kharagpur, West Bengal</li>
-                    
-                    
+                    <li>✉️ mail@krishiprakriti.com</li>
                     <li>🌐 krishiprakriti.com</li>
                 </ul>
             </div>
@@ -952,6 +1196,23 @@ nav {
             const lang = document.getElementById("language").value;
             console.log("Language switched to: " + lang);
         }
+        
+        // --- Mobile Dropdown Toggle ---
+const dropdown = document.querySelector('.dropdown');
+const dropbtn = document.querySelector('.dropbtn');
+
+dropbtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    dropdown.classList.toggle('open');
+});
+
+document.addEventListener('click', function (e) {
+    if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+    }
+});
+        
     </script>
 </body>
 </html>

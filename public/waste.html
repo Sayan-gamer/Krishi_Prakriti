@@ -55,7 +55,7 @@
         }
 
         /* --- Sticky Top Navigation --- */
-       .navbar {
+        .navbar {
             position: sticky;
             top: 0;
             z-index: 100;
@@ -65,19 +65,17 @@
             width: 100%;
         }
 
-
-.heading1 {
-    font-family: 'Fraunces', serif;
-    color: #2e7d32;
-    font-size: 1.65rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    margin: 0;
-    text-decoration: none;
-}
-
+        .heading1 {
+            font-family: 'Fraunces', serif;
+            color: #0E5F12;
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin: 0;
+            text-decoration: none;
+        }
 
         .nav-inner {
             width: 100%;
@@ -88,7 +86,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
 
         .nav-links {
             display: flex;
@@ -112,7 +109,7 @@
             font-weight: 600 !important;
             color: var(--brand-dark) !important;
         }
- 
+
         /* Language Selector */
         .lang-selector select { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--primary); background: #f4f6f4; color: var(--dark); font-weight: bold; outline: none; cursor: pointer; transition: 0.3s; white-space: nowrap; }
         .lang-selector select:hover { background: #e8f5e9; }
@@ -131,9 +128,9 @@
                 overflow-x: auto;
                 flex-wrap: nowrap;
                 -webkit-overflow-scrolling: touch;
-                padding-bottom: 4px; 
-                -ms-overflow-style: none;  
-                scrollbar-width: none;  
+                padding-bottom: 4px;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
             }
             .nav-links::-webkit-scrollbar { display: none; }
         }
@@ -173,6 +170,18 @@
             font-size: 0.95rem;
             transition: background-color 0.2s ease, border-color 0.2s ease;
         }
+        
+        #services {
+            background-image: url('flow.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
         .btn-outline-light:hover {
             background-color: rgba(255, 255, 255, 0.18);
@@ -182,7 +191,7 @@
         /* --- Full-Width Hero --- */
         .hero {
             width: 100%;
-            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.42), rgba(44, 34, 24, 0.52)), url('waste/back.jpg');
+            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.42), rgba(44, 34, 24, 0.22)), url('waste/back.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -199,7 +208,7 @@
             display: inline-block;
             background: rgba(184, 93, 43, 0.28);
             border: 1px solid rgba(244, 189, 152, 0.45);
-            color: #fde8d8;
+            color: #FFFFFF;
             padding: 0.4rem 1.15rem;
             border-radius: 999px;
             font-size: 0.92rem;
@@ -210,7 +219,7 @@
         }
 
         .hero h1 {
-            color: #faf8f5;
+            color: #FFFFFF;
             font-size: clamp(2.4rem, 4.8vw, 3.8rem);
             font-weight: 700;
             max-width: 860px;
@@ -218,7 +227,7 @@
         }
 
         .hero p {
-            color: #e7e2d8;
+            color: #FFFFFF;
             font-size: 1.12rem;
             max-width: 780px;
             margin-bottom: 2.5rem;
@@ -252,6 +261,10 @@
 
         .band-green {
             background-color: #033C02;
+            background-image: linear-gradient(135deg, rgba(3, 40, 2, 0.64), rgba(22, 58, 31, 0.18)), url('back09.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             border-bottom: none;
         }
 
@@ -274,6 +287,7 @@
         .section-inner h2 {
             font-size: clamp(1.9rem, 3vw, 2.5rem);
             margin-bottom: 1rem;
+            margin-top: 1rem;
         }
 
         .section-lead {
@@ -297,17 +311,17 @@
 
         .band-dark .section-lead,
         .band-green .section-lead {
-            color: #c6d0c6;
+            color: #dce4de;
         }
 
-        /* --- Service Area Grid (Card Style) --- */
+        /* --- Service Area Grid --- */
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
             gap: 2rem;
         }
 
-.service-item {
+        .service-item {
             background: none;
             padding: 0;
             border: none;
@@ -325,13 +339,13 @@
 
         .service-item h3 {
             font-size: 1.3rem;
-            color: var(--brand-dark);
+            color: white;
             margin-bottom: 0.5rem;
         }
 
         .service-item p {
             font-size: 1rem;
-            color: var(--text-body);
+            color: white;
             margin-bottom: 0;
         }
 
@@ -340,7 +354,8 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 1rem;
-            margin-top: 2.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .service-gallery img {
@@ -366,18 +381,19 @@
         }
 
         .impact-item {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(10, 32, 16, 0.45);
+            backdrop-filter: blur(6px);
             padding: 1.85rem;
             border-radius: 16px;
-            border: 1px solid rgba(250, 248, 245, 0.12);
+            border: 1px solid rgba(250, 248, 245, 0.16);
             display: flex;
             flex-direction: column;
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .impact-item:hover {
-            background: rgba(255, 255, 255, 0.09);
-            border-color: rgba(226, 162, 120, 0.4);
+            background: rgba(10, 32, 16, 0.62);
+            border-color: rgba(226, 162, 120, 0.45);
         }
 
         .impact-item h3 {
@@ -387,7 +403,7 @@
         }
 
         .impact-item p {
-            color: #d3dcd6;
+            color: #e2eae4;
             font-size: 0.98rem;
         }
 
@@ -472,7 +488,7 @@
     <!-- Top Navigation Bar -->
     <nav class="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="heading1"  >KRISHI PRAKRITI</a>
+            <a href="index.html" class="heading1">KRISHI PRAKRITI</a>
             <div class="nav-links">
                 <a href="index.html" class="nav-home">Home</a>
                 <a href="#services">Service Area</a>
@@ -499,9 +515,8 @@
     <!-- Service Area -->
     <section id="services" class="section-band band-white">
         <div class="section-inner">
-            
-            <h2>What We Deliver</h2>
-            <p class="section-lead">Through mechanisation, decentralised processing infrastructure, and market-linked supply chains, we transform post-harvest crop residues into commercially valuable bio-based products.</p>
+            <h2 style="color:white">What We Deliver</h2>
+            <p class="section-lead" style="color:white">Through mechanisation, decentralised processing infrastructure, and market-linked supply chains, we transform post-harvest crop residues into commercially valuable bio-based products.</p>
 
             <div class="grid-2">
                 <div class="service-item">
@@ -556,7 +571,7 @@
         </div>
     </section>
 
-    <!-- Environmental Impact & Sustainability (Green Band) -->
+    <!-- Environmental Impact & Sustainability (Green Band with Background Image) -->
     <section id="impact" class="section-band band-green">
         <div class="section-inner">
             <span class="section-eyebrow">Proven Outcomes</span>
