@@ -184,34 +184,32 @@
 
         /* --- Mobile Navbar Responsive CSS --- */
         @media (max-width: 900px) {
-           @media (max-width: 900px) {
-    nav {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.65rem;
-        padding: 0.75rem 4%;
-    }
-    .nav-links {
-        width: 100%;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: nowrap;
-        gap: clamp(0.45rem, 2.5vw, 1.2rem);
-        overflow: visible; /* Prevents clipping the dropdown menu */
-        padding-bottom: 2px;
-    }
-    .nav-links > a,
-    .nav-links .dropbtn {
-        font-size: clamp(0.75rem, 3.3vw, 0.92rem);
-        white-space: nowrap;
-    }
-    .dropdown-content {
-        top: calc(100% + 6px);
-        left: 0;
-        min-width: 210px;
-        max-width: 75vw;
-    }
-}
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.65rem;
+                padding: 0.75rem 4%;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: nowrap;
+                gap: clamp(0.45rem, 2.5vw, 1.2rem);
+                overflow: visible; /* Prevents clipping the dropdown menu */
+                padding-bottom: 2px;
+            }
+            .nav-links > a,
+            .nav-links .dropbtn {
+                font-size: clamp(0.75rem, 3.3vw, 0.92rem);
+                white-space: nowrap;
+            }
+            .dropdown-content {
+                top: calc(100% + 6px);
+                left: 0;
+                min-width: 210px;
+                max-width: 75vw;
+            }
             .nav-links::-webkit-scrollbar { display: none; }
         }
 
@@ -952,7 +950,7 @@
 <body id="home">
 
     <nav>
-        <h1 href="#home" class="heading1">KRISHI PRAKRITI</h1>
+        <a href="#home" class="heading1">KRISHI PRAKRITI</a>
         <div class="nav-links">
             <a href="#home">HOME</a>
             <div class="dropdown">
@@ -961,7 +959,7 @@
                     <a href="awd.html">AWD</a>
                     <a href="waste.html">Agricultural Waste Management</a>
                     <a href="app.html">Crop Health Monitoring</a>
-                    <a href="drone.html">Drone Service</a>
+                    <a href="drone.html">Drone Services</a>
                 </div>
             </div>
             
@@ -977,15 +975,15 @@
             <div class="slide active" style="background-image: url('images/1st.webp');" onclick="window.location.href='awd.html'">
                 <div class="slide-content">
                     <h2>Sustainable Agriculture</h2>
-                    <p>Building a sustainable India through innovation and climate action. <br> Covering Alternate Wetting and Drying (AWD) and Agricultural Waste Management.</p>
+                    <p>Building a sustainable India through innovation and climate action,<br>covering Alternate Wetting and Drying (AWD) and Agricultural Waste Management.</p>
                 </div>
             </div>
             
             <!-- Slide 1 -->
             <div class="slide" style="background-image: url('images/2nd.webp');" onclick="window.location.href='app.html'">
                 <div class="slide-content">
-                    <h2>AI Based Application for Crop Health Monitoring</h2>
-                    <p>Crop disease detection<br>Hazard alerts<br>Weather forecasting <br>AI assistant.</p>
+                    <h2>AI-Based Application for Crop Health Monitoring</h2>
+                    <p>Crop disease detection<br>Hazard alerts<br>Weather forecasting<br>AI assistant</p>
                 </div>
             </div>
             
@@ -993,7 +991,7 @@
             <div class="slide" style="background-image: url('images/4th.webp');" onclick="window.location.href='drone.html'">
                 <div class="slide-content">
                     <h2>Drone Technology</h2>
-                    <p>Promotes drone technology for precision spraying of pesticides and fertilisers, enabling targeted and efficient farm input application.</p>
+                    <p>Promoting drone technology for precision spraying of pesticides and fertilizers, enabling targeted and efficient farm input application.</p>
                 </div>
             </div>
             
@@ -1025,25 +1023,25 @@
                     <div class="impact-card">
                         <div class="impact-icon"><img src="pics/awd1.webp" alt="GHG"></div>
                         <div class="impact-num">0.1M</div>
-                        <div class="impact-text">tonnes of GHG<br>reductions/year<br>Will happen</div>
+                        <div class="impact-text">tonnes of GHG<br>reductions per year</div>
                     </div>
                     <!-- Stat 2 -->
                     <div class="impact-card">
                         <div class="impact-icon"><img src="pics/awd2.webp" alt="Water"></div>
                         <div class="impact-num">4B</div>
-                        <div class="impact-text">liters of water will<br>save/1000ha/season</div>
+                        <div class="impact-text">liters of water<br>saved / 1,000 ha / season</div>
                     </div>
                     <!-- Stat 3 -->
                     <div class="impact-card">
                         <div class="impact-icon"><img src="pics/awd3.webp" alt="Youth"></div>
                         <div class="impact-num">1K+</div>
-                        <div class="impact-text">youth<br>employment/10000ha</div>
+                        <div class="impact-text">youth<br>employment / 10,000 ha</div>
                     </div>
                     <!-- Stat 4 -->
                     <div class="impact-card">
                         <div class="impact-icon"><img src="pics/awd4.webp" alt="Women"></div>
                         <div class="impact-num">100+</div>
-                        <div class="impact-text">women<br>empowerment/1000ha</div>
+                        <div class="impact-text">women<br>empowered / 1,000 ha</div>
                     </div>
                 </div>
             </div>
@@ -1054,7 +1052,7 @@
     <section class="app-section" id="app">
         <div class="app-text">
             <h2>Instant Crop Disease Detection</h2>
-            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyses images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
+            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyzes images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
             <ul class="app-features">
                 <li>
                     <strong>Instant Disease Detection:</strong>  
@@ -1087,7 +1085,7 @@
         <h2 class="about-subtitle">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
         
         <div class="about-content">
-            <p><strong>KRISHI PRAKRITI</strong> is an Agri-Tech initiative, we are committed to transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
+            <p><strong>KRISHI PRAKRITI</strong> is an Agri-Tech initiative committed to transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
             <p>We work across multiple areas of agricultural development, including sustainable rice cultivation, agricultural waste management, carbon project development, drone technology, IoT-based monitoring, post-harvest management, cold storage design, and digital solutions for agricultural organizations.</p>
         </div>
     </section>
@@ -1115,8 +1113,8 @@
             <!-- Vision Card -->
             <div class="mv-card">
                 <h3>Our Vision</h3>
-                <p style="font-size: 1.15rem; color: var(--dark-text); font-style: italic;">"To build a sustainable, technology-enabled, and economically inclusive agricultural ecosystem. We envision a future where innovation reaches every farmer and rural community, natural resources are responsibly managed, agricultural emissions are reduced, and economic opportunities are accessible to all.</p>
-                <p style="font-size: 1.15rem; color: var(--dark-text); font-style: italic;">Our vision is to translate the United Nations Sustainable Development Goals (SDGs) into meaningful, measurable action through innovative agricultural initiatives that empower communities, protect the environment, and build a more sustainable globe."</p>
+                <p style="font-size: 1.15rem; color: var(--text); font-style: italic;">"To build a sustainable, technology-enabled, and economically inclusive agricultural ecosystem. We envision a future where innovation reaches every farmer and rural community, natural resources are responsibly managed, agricultural emissions are reduced, and economic opportunities are accessible to all.</p>
+                <p style="font-size: 1.15rem; color: var(--text); font-style: italic;">Our vision is to translate the United Nations Sustainable Development Goals (SDGs) into meaningful, measurable action through innovative agricultural initiatives that empower communities, protect the environment, and build a more sustainable globe."</p>
             
                 <h3 style="color: black; margin-top: 1.5rem;">Contributing to the UN Sustainable Development Goals</h3>
                 
@@ -1169,7 +1167,7 @@
         
         <!-- Copyright -->
         <div class="footer-bottom">
-            <p>© 2026 Krishi Prakriti. All rights reserved.</p>
+            <p>© 2026 KRISHI PRAKRITI PVT. LTD. All rights reserved.</p>
         </div>
     </footer>
     
@@ -1194,27 +1192,22 @@
         function startTimer() { slideTimer = setInterval(autoNextSlide, 5000); }
         function resetTimer() { clearInterval(slideTimer); startTimer(); }
         startTimer();
-
-        function changeLanguage() {
-            const lang = document.getElementById("language").value;
-            console.log("Language switched to: " + lang);
-        }
         
         // --- Mobile Dropdown Toggle ---
-const dropdown = document.querySelector('.dropdown');
-const dropbtn = document.querySelector('.dropbtn');
+        const dropdown = document.querySelector('.dropdown');
+        const dropbtn = document.querySelector('.dropbtn');
 
-dropbtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    dropdown.classList.toggle('open');
-});
+        dropbtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+        });
 
-document.addEventListener('click', function (e) {
-    if (!dropdown.contains(e.target)) {
-        dropdown.classList.remove('open');
-    }
-});
+        document.addEventListener('click', function (e) {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
         
     </script>
 </body>
