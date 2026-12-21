@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>d-MRV — Digital Monitoring, Reporting &amp; Verification | KRISHI PRAKRITI</title>
+    <meta name="description" content="Explore Krishi Prakriti's end-to-end d-MRV workflow: GPS perimeter polygon mapping, continuous field data logging, unified in-app GeoJSON integration, and audit-ready export.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://krishiprakriti.com/dmrv.html">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-soft: #f5f9f6;
+            --bg-deep: #0b2618;
+            --bg-panel: #103522;
+            --border-subtle: #dbe7df;
+
+            --brand-dark: #14532d;
+            --brand-primary: #16a34a;
+            --brand-light: #86efac;
+            --brand-hover: #15803d;
+
+            --step-1: #4b9ce2;
+            --step-2: #52c8b6;
+            --step-3: #3cb371;
+            --step-4: #6db345;
+
+            --text-heading: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --text-on-dark: #ecfdf5;
+            --text-on-dark-muted: #b7dcc4;
+
+            /* Navbar palette matched to awd.html & index.html */
+            --nav-border: #e5ddd0;
+            --nav-dark: #1b362b;
+            --nav-link: #44403c;
+            --nav-primary: #b85d2b;
+            --nav-primary-hover: #9a4a1f;
+            --nav-height: 70px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-body);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-heading);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Sticky Top Navigation --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--nav-border);
+            width: 100%;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.85rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            min-height: var(--nav-height);
+        }
+
+        .heading1 {
+            display: inline-flex;
+            align-items: center;
+            margin: 0;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .heading1 img {
+            height: 40px;
+            width: auto;
+            max-width: min(250px, 60vw);
+            display: block;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--nav-link);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--nav-primary);
+        }
+
+        .nav-home {
+            font-weight: 600 !important;
+            color: var(--nav-dark) !important;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background-color: var(--brand-primary);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 0.72rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-1px);
+        }
+
+        .navbar .btn-primary {
+            background-color: var(--nav-primary);
+            box-shadow: 0 4px 12px rgba(184, 93, 43, 0.2);
+        }
+
+        .navbar .btn-primary:hover {
+            background-color: var(--nav-primary-hover);
+            box-shadow: 0 6px 16px rgba(184, 93, 43, 0.28);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            text-decoration: none;
+            padding: 0.72rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            border-color: #ffffff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 82% 28%, rgba(82, 200, 182, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 18% 80%, rgba(22, 163, 74, 0.22) 0%, transparent 48%),
+                linear-gradient(155deg, #092115 0%, #0f3320 55%, #0c2919 100%);
+            color: #ffffff;
+            padding: 4.75rem 5% 4.25rem;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(134, 239, 172, 0.16);
+        }
+
+        /* Subtle GIS coordinate grid overlay */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(134, 239, 172, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(134, 239, 172, 0.06) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(circle at 50% 45%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 90%);
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 90%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 920px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(134, 239, 172, 0.12);
+            border: 1px solid rgba(134, 239, 172, 0.32);
+            color: var(--brand-light);
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            color: #ffffff;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.15rem;
+        }
+
+        .hero-subtitle {
+            color: #dcfce7;
+            font-size: clamp(1.04rem, 1.45vw, 1.2rem);
+            max-width: 740px;
+            margin: 0 auto 2rem;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        /* --- Section Bands --- */
+        .section-band {
+            padding: 4.75rem 5%;
+        }
+
+        .band-soft {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .band-dark {
+            background: linear-gradient(160deg, #0b2618 0%, #103522 100%);
+            color: #ecfdf5;
+        }
+
+        .band-white {
+            background: var(--bg-white);
+        }
+
+        .section-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--brand-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .band-dark .section-eyebrow {
+            color: var(--brand-light);
+        }
+
+        .section-inner h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .band-dark .section-inner h2 {
+            color: #ffffff;
+        }
+
+        .section-lead {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 760px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .band-dark .section-lead {
+            color: var(--text-on-dark-muted);
+        }
+
+        /* Overview 4-Card Grid (centered) */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.4rem;
+            justify-items: center;
+            align-items: stretch;
+            margin: 0 auto;
+        }
+
+        .overview-card {
+            width: 100%;
+            max-width: 340px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(134, 239, 172, 0.18);
+            border-radius: 16px;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(134, 239, 172, 0.5);
+        }
+
+        .overview-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 0 auto;
+        }
+
+        .overview-card-caption {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--brand-light);
+            text-align: center;
+        }
+
+        /* Flow Diagram + Breakdown Grid (centered) */
+        .flow-banner {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin: 0 auto 2.25rem;
+            max-width: 1180px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        .flow-banner img {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            height: auto;
+        }
+
+        .flow-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+            justify-items: center;
+            align-items: stretch;
+        }
+
+        .flow-detail-card {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.4rem;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
+        }
+
+        .flow-detail-card .pill-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .flow-detail-card h3 {
+            font-size: 1.06rem;
+            color: var(--text-heading);
+        }
+
+        .flow-detail-card p {
+            font-size: 0.92rem;
+            color: var(--text-body);
+        }
+
+        .flow-detail-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-top: auto;
+            padding-top: 0.65rem;
+            border-top: 1px solid #eef2f0;
+            width: 100%;
+            text-align: left;
+        }
+
+        .flow-detail-card ul li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .flow-detail-card ul li::before {
+            content: "•";
+            color: var(--brand-primary);
+            font-weight: 800;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Workflow Reference Gallery (centered) */
+        .workflow-ref-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+            justify-items: center;
+            align-items: stretch;
+            margin: 0 auto;
+        }
+
+        .workflow-ref-item {
+            width: 100%;
+            max-width: 340px;
+            background: #0d2b1c;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(12, 47, 27, 0.16);
+            transition: transform 0.25s ease;
+        }
+
+        .workflow-ref-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .workflow-ref-item img {
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        /* CTA Band */
+        .cta-band {
+            background: linear-gradient(135deg, #14532d 0%, #0b2618 100%);
+            color: #ffffff;
+            padding: 4rem 5%;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-text h2 {
+            font-family: 'Fraunces', serif;
+            color: #ffffff;
+            font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-text p {
+            color: #dcfce7;
+            max-width: 650px;
+            font-size: 1.04rem;
+        }
+
+        footer {
+            background: #111111;
+            color: #aaaaaa;
+            text-align: center;
+            padding: 1.6rem 5%;
+            font-size: 0.92rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1120px) {
+            .overview-grid,
+            .flow-detail-grid,
+            .workflow-ref-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            :root {
+                --nav-height: 92px;
+            }
+
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.55rem;
+                padding: 0.65rem 4%;
+            }
+
+            .heading1 img {
+                height: 32px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.65rem;
+                overflow-x: auto;
+            }
+
+            .nav-links a {
+                font-size: 0.84rem;
+            }
+
+            .navbar .btn-primary {
+                padding: 0.45rem 0.9rem;
+                font-size: 0.82rem;
+            }
+
+            .hero {
+                padding: 3.25rem 5% 3rem;
+            }
+
+            .section-band {
+                padding: 3.5rem 5%;
+            }
+
+            .cta-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .overview-grid,
+            .flow-detail-grid,
+            .workflow-ref-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-banner {
+                padding: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="heading1"><img src="name.webp" alt="KRISHI PRAKRITI" width="233" height="40"></a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#overview">Overview</a>
+                <a href="#flow">Process Flow</a>
+                <a href="contact.html" class="btn-primary">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-inner">
+            <span class="hero-badge"><span class="hero-dot"></span>Digital Monitoring · Reporting · Verification</span>
+            <h1>d-MRV</h1>
+            <p class="hero-subtitle">End-to-end ground-truth digitization: from physical field inspection and polygon mapping to continuous geospatial data integration — delivering verifiable, audit-ready sustainability records for every farm plot.</p>
+            <div class="hero-actions">
+                <a href="#workflow" class="btn-primary">Explore Workflow ↓</a>
+                <a href="contact.html" class="btn-outline-light">Partner With Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Workflow Cards Reference (Centered) -->
+    <section class="section-band band-white" id="workflow">
+        <div class="section-inner">
+            <span class="section-eyebrow">Field-to-Audit Stages</span>
+            <h2>All Four d-MRV Workflow Stages</h2>
+            <p class="section-lead">Complete visual breakdown from physical GPS perimeter mapping to independent satellite cross-verification.</p>
+
+            <div class="workflow-ref-grid">
+                <div class="workflow-ref-item">
+                    <img src="dmrv/workflow-01.webp" alt="01 Walk and map polygon — GPS Perimeter Mapping" loading="eager" decoding="async">
+                </div>
+                <div class="workflow-ref-item">
+                    <img src="dmrv/workflow-02.webp" alt="02 Continuous field data logging — Continuous Data Collection" loading="eager" decoding="async">
+                </div>
+                <div class="workflow-ref-item">
+                    <img src="dmrv/workflow-03.webp" alt="03 In-app data and polygon integration — Unified In-App Synthesis" loading="eager" decoding="async">
+                </div>
+                <div class="workflow-ref-item">
+                    <img src="dmrv/workflow-04.webp" alt="04 Audit-ready export — 3rd-Party Cross-Verification" loading="eager" decoding="async">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All 4 Pillars Overview Band (Centered Images) -->
+    <section class="section-band band-dark" id="overview">
+        <div class="section-inner">
+            <span class="section-eyebrow">Ground-Truth Pillars</span>
+            <h2>Every Field, Boundary, Crop &amp; Farm Digitized</h2>
+            <p class="section-lead">Verified field polygons, exact boundaries, seasonal monitoring, and audit-ready spatial records in one unified system.</p>
+
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <img src="dmrv/overview-01.webp" alt="01 Every field is mapped: Walk-the-perimeter GPS polygons attach each plot to a verified farmer profile and exact acreage." loading="lazy" decoding="async">
+                    <span class="overview-card-caption">01 · Every field is mapped</span>
+                </div>
+                <div class="overview-card">
+                    <img src="dmrv/overview-02.webp" alt="02 Every boundary is exact: Satellite-assisted vertex editing carves out non-crop zones so field geometry matches ground reality." loading="lazy" decoding="async">
+                    <span class="overview-card-caption">02 · Every boundary is exact</span>
+                </div>
+                <div class="overview-card">
+                    <img src="dmrv/overview-03.webp" alt="03 Every crop is monitored: Continuous remote sensing tracks crop vigor, irrigation, and sustainable practices across every season." loading="lazy" decoding="async">
+                    <span class="overview-card-caption">03 · Every crop is monitored</span>
+                </div>
+                <div class="overview-card">
+                    <img src="dmrv/overview-04.webp" alt="04 Every farm is digitized: Audit-ready spatial data powers traceability, climate resilience, and verifiable sustainability outcomes." loading="lazy" decoding="async">
+                    <span class="overview-card-caption">04 · Every farm is digitized</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Process Flow Summary (Centered) -->
+    <section class="section-band band-soft" id="flow">
+        <div class="section-inner">
+            <span class="section-eyebrow">Process Architecture</span>
+            <h2>Complete d-MRV Data Pipeline</h2>
+            <p class="section-lead">How ground-level field verification flows seamlessly into GeoJSON exports ready for independent third-party validation.</p>
+
+            <div class="flow-banner">
+                <img src="images/dmrv-flow.webp" alt="d-MRV flow: Polygon mapping and Geospatial Data integration, Field data logging, Data interpretation, Audit ready data export" loading="lazy" decoding="async">
+            </div>
+
+            <div class="flow-detail-grid">
+                <div class="flow-detail-card">
+                    <img class="pill-img" src="dmrv/flow-01.webp" alt="Polygon mapping and Geospatial Data integration" loading="lazy">
+                    <h3>Walk &amp; Map Polygon</h3>
+                    <p>Walk-the-perimeter GPS polygons attach each plot to a verified farmer profile and exact acreage.</p>
+                    <ul>
+                        <li>Walk-the-perimeter GNSS tracking</li>
+                        <li>Live vertex editing &amp; polygon locking</li>
+                        <li>Precision sub-meter acreage calculation</li>
+                    </ul>
+                </div>
+
+                <div class="flow-detail-card">
+                    <img class="pill-img" src="dmrv/flow-02.webp" alt="Field data logging" loading="lazy">
+                    <h3>Continuous Field Data Logging</h3>
+                    <p>Field assistants capture farmer profiles, seasonal field visits, crop &amp; agronomic logs, and daily input entries.</p>
+                    <ul>
+                        <li>On-site farmer &amp; physical field records</li>
+                        <li>Continuous logging throughout project lifecycle</li>
+                        <li>Offline-first data capture &amp; sync</li>
+                    </ul>
+                </div>
+
+                <div class="flow-detail-card">
+                    <img class="pill-img" src="dmrv/flow-03.webp" alt="Data interpretation" loading="lazy">
+                    <h3>In-App Data &amp; Polygon Integration</h3>
+                    <p>Geospatial polygons and ongoing records converge inside the app into a single verified plot timeline.</p>
+                    <ul>
+                        <li>Continuous logs bound to exact plot IDs</li>
+                        <li>Dynamic, growing historical field timeline</li>
+                        <li>Automated topological &amp; record verification</li>
+                    </ul>
+                </div>
+
+                <div class="flow-detail-card">
+                    <img class="pill-img" src="dmrv/flow-04.webp" alt="Audit ready data export" loading="lazy">
+                    <h3>Audit-Ready Export</h3>
+                    <p>Combined GeoJSON and continuous field records packaged for independent auditors and satellite cross-checks.</p>
+                    <ul>
+                        <li>Combined GeoJSON &amp; continuous field logs</li>
+                        <li>Pre-formatted for independent auditors</li>
+                        <li>Independent satellite cross-checking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="cta-band">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <h2>Ready to Digitize Your Agricultural Network?</h2>
+                <p>Deploy Krishi Prakriti's d-MRV system across your AWD, carbon, and sustainable farming projects for traceable, audit-ready field data.</p>
+            </div>
+            <a href="contact.html" class="btn-primary">Partner With Us</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 KRISHI PRAKRITI PVT. LTD. All rights reserved.
+    </footer>
+
+</body>
+</html>

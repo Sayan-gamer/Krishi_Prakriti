@@ -91,15 +91,19 @@
         }
 
         .heading1 {
-            font-family: 'Fraunces', serif;
-            color: #0E5F12;
-            font-size: 1.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
             margin: 0;
             text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .heading1 img {
+            height: 40px;
+            width: auto;
+            max-width: min(250px, 60vw);
+            display: block;
+            object-fit: contain;
         }
 
         .nav-links {
@@ -1114,16 +1118,17 @@
 <body id="home">
 
     <nav>
-        <a href="#home" class="heading1">KRISHI PRAKRITI</a>
+        <a href="#home" class="heading1"><img src="name.webp" alt="KRISHI PRAKRITI" width="233" height="40"></a>
         <div class="nav-links">
             <a href="#home">HOME</a>
             <div class="dropdown">
                 <a href="#" class="dropbtn">SERVICES ▾</a>
                 <div class="dropdown-content">
                     <a href="awd.html">AWD</a>
-                    <a href="waste.html">Agricultural Waste Management</a>
+                    <a href="dmrv.html">d-MRV</a>
                     <a href="app.html">Crop Health Monitoring</a>
                     <a href="drone.html">Drone Services</a>
+                    <a href="waste.html">Agricultural Waste Management</a>
                 </div>
             </div>
             
@@ -1217,8 +1222,13 @@
         <div class="dmrv-inner">
             <!-- Overview Block -->
             <div class="dmrv-block">
-                <h2 class="dmrv-heading">d-MRV</h2>
-                <p class="dmrv-subtitle">End-to-end ground-truth digitization: from physical field inspection and polygon mapping to continuous Geospatial data integration.</p>
+                <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 class="dmrv-heading">d-MRV</h2>
+                        <p class="dmrv-subtitle" style="margin-bottom: 0;">End-to-end ground-truth digitization: from physical field inspection and polygon mapping to continuous Geospatial data integration.</p>
+                    </div>
+                    <a href="dmrv.html" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #14532d; color: #ffffff; text-decoration: none; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 0.72rem 1.35rem; border-radius: 8px; white-space: nowrap; box-shadow: 0 6px 18px rgba(20, 83, 45, 0.22); transition: background-color 0.2s ease, transform 0.2s ease;">Explore d-MRV →</a>
+                </div>
 
                 <!-- Drop your d-MRV overview image at images/dmrv-overview.webp (or update src extension if using .png/.jpg) -->
                 <div class="dmrv-image-slot">
@@ -1369,6 +1379,7 @@
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#gallery">Sustainability Goals</a></li>
                     <li><a href="awd.html">AWD</a></li>
+                    <li><a href="dmrv.html">d-MRV</a></li>
                     <li><a href="waste.html">Agricultural Waste Management</a></li>
                     <li><a href="app.html">Crop Health Monitoring</a></li>
                     <li><a href="drone.html">Drone Services</a></li>

@@ -26,7 +26,8 @@
 
         /* Navbar */
         nav { background: #fff; padding: 1rem 5%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .heading1 { color: var(--primary); padding-right: 2rem; font-size: 1.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; white-space: nowrap; margin: 0; }
+        .heading1 { display: inline-flex; align-items: center; padding-right: 1rem; margin: 0; text-decoration: none; flex-shrink: 0; }
+        .heading1 img { height: 42px; width: auto; max-width: min(260px, 65vw); display: block; object-fit: contain; }
         .nav-links { display: flex; gap: 1rem; align-items: center; }
         .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; transition: color 0.3s; font-size: 1rem; white-space: nowrap; }
         .nav-links a:hover { color: var(--primary); }
@@ -113,7 +114,7 @@
 
     <!-- Navigation -->
     <nav>
-        <h1 class="heading1">Krishi Prakriti</h1>
+        <a href="index.html" class="heading1"><img src="name.webp" alt="Krishi Prakriti" width="244" height="42"></a>
         <div class="nav-links">
             <a href="index.html#home">Home</a>
             <a href="index.html#about">About Us</a>

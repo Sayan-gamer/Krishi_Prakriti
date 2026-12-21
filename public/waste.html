@@ -66,15 +66,19 @@
         }
 
         .heading1 {
-            font-family: 'Fraunces', serif;
-            color: #0E5F12;
-            font-size: 1.65rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
             margin: 0;
             text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .heading1 img {
+            height: 40px;
+            width: auto;
+            max-width: min(250px, 55vw);
+            display: block;
+            object-fit: contain;
         }
 
         .nav-inner {
@@ -484,7 +488,7 @@
     <!-- Top Navigation Bar -->
     <nav class="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="heading1">KRISHI PRAKRITI</a>
+            <a href="index.html" class="heading1"><img src="name.webp" alt="KRISHI PRAKRITI" width="233" height="40"></a>
             <div class="nav-links">
                 <a href="index.html" class="nav-home">Home</a>
                 <a href="#services">Service Area</a>
