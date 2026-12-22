@@ -1,8 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/icons/favicon.ico" sizes="any">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary SEO Meta Tags -->
+<title>Krishi Prakriti</title>
+<meta name="description" content="Krishi Prakriti is an Indian Agri-Tech initiative driving sustainable farming through Alternate Wetting and Drying (AWD), AI crop disease detection, agricultural waste management, and precision drone services.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://krishiprakriti.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp Previews) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krishiprakriti.com/">
+<meta property="og:site_name" content="Krishi Prakriti">
+<meta property="og:title" content="Krishi Prakriti">
+<meta property="og:description" content="Transforming Indian agriculture with climate-smart AWD farming, AI crop disease detection, agricultural waste management, and drone technology.">
+<meta property="og:image" content="https://krishiprakriti.com/images/1st.webp">
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48x48.png">
@@ -12,8 +30,23 @@
 
 <!-- Web App Manifest (Android / Chrome / PWA) -->
 <link rel="manifest" href="/icons/site.webmanifest">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krishi Prakriti</title>
+<!-- Structured Data (JSON-LD) for Google Brand Recognition -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Krishi Prakriti",
+  "url": "https://krishiprakriti.com",
+  "logo": "https://krishiprakriti.com/icon.webp",
+  "description": "Agri-Tech initiative focused on Alternate Wetting and Drying (AWD), AI crop disease detection, agricultural waste management, and drone services.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kharagpur",
+    "addressRegion": "West Bengal",
+    "addressCountry": "IN"
+  }
+}
+</script>
     <style>
         /* Base & Reset */
         :root {
@@ -23,10 +56,16 @@
             --text: #333;
             --bg: #f9fbf9;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
         body {
-            min-height: 100vh; /* Covers full page height on both mobile and desktop */
+            min-height: 100vh;
             margin: 0;
             background: linear-gradient(#CFE3F1, #84A4E9);
             color: var(--text);
@@ -37,75 +76,167 @@
 
         img {
             max-width: 100%;
+            height: auto;
             display: block;
         }
         
-        /* Navbar - Desktop & Mobile Friendly */
-        nav { 
-            background: #fff; 
-            padding: 1rem 5%; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
+        /* Navbar - Matched to AWD Page Text Style, Color & Size */
+        nav {
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5ddd0;
+            box-shadow: 0 2px 12px rgba(27, 54, 43, 0.06);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        nav h1 { color: var(--primary); font-size: 1.8rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; white-space: nowrap; margin: 0; }
-        
+
         .heading1 {
-            color: var(--primary);
-            padding: 1rem 5%;
-            text-align: center;
-            font-size: 1.8rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 800;
-            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
             margin: 0;
+            text-decoration: none;
+            flex-shrink: 0;
         }
-        
-        .nav-links { 
-            display: flex; 
-            gap: 1rem; 
-            align-items: center; 
+
+        .heading1 img {
+            height: 40px;
+            width: auto;
+            max-width: min(250px, 60vw);
+            display: block;
+            object-fit: contain;
         }
-        .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; transition: color 0.3s; font-size: 1rem; white-space: nowrap; }
-        .nav-links a:hover { color: var(--primary); }
-        .login-btn { background: var(--primary); color: white !important; padding: 8px 24px; border-radius: 30px; transition: background 0.3s; }
-        .login-btn:hover { background: var(--dark); }
-        
-        /* Language Selector */
-        .lang-selector select { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--primary); background: #f4f6f4; color: var(--dark); font-weight: bold; outline: none; cursor: pointer; transition: 0.3s; white-space: nowrap; }
-        .lang-selector select:hover { background: #e8f5e9; }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #44403c;
+            font-weight: 700;
+            align-items: center;
+            font-size: 0.92rem;
+            letter-spacing: 0.2px;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #1b362b;
+        }
+
+        .dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.dropbtn {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #faf8f5;
+    min-width: 215px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid #e5ddd0;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(27, 54, 43, 0.12);
+    overflow: hidden;
+    z-index: 200;
+}
+
+.dropdown-content a {
+    font-family: 'DM Sans', sans-serif;
+    color: #44403c;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 11px 16px;
+    text-decoration: none;
+    display: block;
+    white-space: normal;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: #f0ebe1;
+    color: #1b362b;
+}
+
+.dropdown.open .dropdown-content {
+    display: block;
+}
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+@media (hover: hover) {
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+}
 
         /* --- Mobile Navbar Responsive CSS --- */
         @media (max-width: 900px) {
             nav {
                 flex-direction: column;
-                align-items: stretch;
-                gap: 1rem;
-                padding: .4rem;
+                align-items: flex-start;
+                gap: 0.65rem;
+                padding: 0.75rem 4%;
             }
             .nav-links {
                 width: 100%;
-                overflow-x: auto;
+                justify-content: space-between;
+                align-items: center;
                 flex-wrap: nowrap;
-                -webkit-overflow-scrolling: touch;
-                padding-bottom: 5px; 
-                -ms-overflow-style: none;  
-                scrollbar-width: none;  
+                gap: clamp(0.45rem, 2.5vw, 1.2rem);
+                overflow: visible; /* Prevents clipping the dropdown menu */
+                padding-bottom: 2px;
+            }
+            .nav-links > a,
+            .nav-links .dropbtn {
+                font-size: clamp(0.75rem, 3.3vw, 0.92rem);
+                white-space: nowrap;
+            }
+            .dropdown-content {
+                top: calc(100% + 6px);
+                left: 0;
+                min-width: 210px;
+                max-width: 75vw;
             }
             .nav-links::-webkit-scrollbar { display: none; }
         }
 
         /* Global Section Titles */
-        .section-title { font-size: 2.5rem; color: var(--dark); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
 
         /* 1. Services Section (Slider) */
         .services-section {
-            padding: 4rem 0; 
+            padding: 3rem 0; 
             background-image: url('flow.webp');
             background-repeat: no-repeat;
             background-position: center center;
@@ -117,19 +248,17 @@
             position: relative;
             width: 90%;
             max-width: 1400px;
-            height: 60vh;
-            min-height: 360px;
-            max-height: 620px;
+            height: clamp(380px, 50vw, 600px);
             margin: 0 auto;
             overflow: hidden;
-            background: #000;
+            background: #111;
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.15);
         }
+
         .slide { 
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%; 
             opacity: 0;
@@ -143,81 +272,202 @@
             background-position: center center;
             background-repeat: no-repeat;
             cursor: pointer;
+            pointer-events: none;
         }
-        .slide.active { opacity: 1; z-index: 1; }
-        .slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); z-index: -1; }
-        .slide-content { z-index: 2; padding: 0 50px; }
-        .slide-content h2 { font-size: 2rem; margin-bottom: 10px; font-weight: 700; text-transform: capitalize; }
-        .slide-content p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.34);
+            z-index: -1;
+        }
+
+        .slide-content {
+            z-index: 2;
+            padding: 0 60px;
+            max-width: 900px;
+        }
+
+        .slide-content h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
         
-        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); color: white; border: none; font-size: 2rem; padding: 15px 20px; cursor: pointer; z-index: 10; transition: 0.3s; user-select: none; }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.4);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            padding: 15px 20px;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+            user-select: none;
+        }
         .slider-arrow:hover { background: var(--primary); }
         .arrow-prev { left: 0; border-radius: 0 5px 5px 0; }
         .arrow-next { right: 0; border-radius: 5px 0 0 5px; }
-        .slider-nav { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 12px; }
-        .dot { width: 14px; height: 14px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: background 0.3s; }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
         .dot.active, .dot:hover { background: var(--primary-light); }
 
-        /* 2. About Us Section */
-        .about-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; }
-        .about-content { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
-        .about-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
-        .about-content p:last-child { margin-bottom: 0; }
-        
-        /* Mission and Vision Styles */
-        .mission-vision-wrapper { padding: 2rem; margin-bottom: 2rem; justify-content: center; }
-        .mv-card { background: white; flex: 1; min-width: 0; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; border-bottom: 5px solid var(--primary); transition: transform 0.3s ease; }
-        .mv-card:hover { transform: translateY(-5px); }
-        .mv-card h3 { color: var(--dark); font-size: 1.6rem; text-align: center; margin-bottom: 1rem; letter-spacing: 1px; }
-        .mv-card p { font-size: 1.15rem; color: #555; margin-bottom: 1rem; }
-        .mv-card p:last-child { margin-bottom: 0; }
-
-        .gallery-section h2 {
-            padding: 1rem 5%;
-            margin: 2rem;
-        }
-
-        .image-row {
-            display: flex;
-            gap: 1.5%;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            max-width: 1400px;
-            margin: 1.5rem auto 0;
-        }
-
-        .img-card {
-            flex: 1;
-            min-width: 0;
+        /* 2. AWD Section */
+        .awd-section {
+            background-image: url('awdback.webp');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 0;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
-        .img-card img {
+        .awd-content {
+            background: rgba(0, 0, 0, 0.38);
+            color: white;
+            padding: 2.5rem 5%;
+            border-radius: 0;
+            max-width: 100%;
             width: 100%;
-            height: auto;
-            object-fit: cover;
-            aspect-ratio: 1 / 1;
+            text-align: center;
+        }
+
+        .awd-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .awd-content p {
+            font-size: 1.15rem;
+            line-height: 1.75;
+            color: #e8f5e9;
+            text-align: justify;
+            margin-top: 1rem;
+            max-width: 1300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Impact Section Layout */
+        .impact-section {
+            display: flex;
+            background: linear-gradient(#1F3C4E, #294F60);
+            align-items: center;
+            justify-content: space-between;
+            margin: 2rem auto 0;
+            max-width: 1300px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            gap: 2rem;
         }
 
-        /* Hover animation */
-        .img-card img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
-            border: 2px solid var(--primary-light);
+        .impact-left {
+            flex: 1;
         }
 
-        /* Partner Section */
-        .partner-section { padding: 4rem 5%; max-width: 90%; margin: 0 auto; text-align: center; background: #82ABE0; border-radius: 12px; }
-        .partner-content { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: justify; }
-        .partner-content p { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
-        .partner-content p:last-child { margin-bottom: 0; }
-       
-        /* 4. App Showcase Section */
+        .impact-left h3 {
+            padding: 0.5rem;
+            font-size: 2.6rem;
+            line-height: 1.2;
+            color: #ffffff;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .impact-right {
+            flex: 1.2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .impact-icon {
+            width: 72px;
+            height: 72px;
+            flex-shrink: 0;
+            background: #849c63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            font-size: 2rem; 
+            color: white;
+        }
+
+        .impact-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .impact-num {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #29b6f6;
+            margin: 4px 0;
+            line-height: 1;
+        }
+
+        .impact-text {
+            font-size: 0.95rem;
+            color: #e8f5e9;
+            line-height: 1.4;
+            text-indent: 0;
+            text-align: center;
+        }
+
+        /* 3. App Showcase Section */
         .app-section {
             background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('flow.webp');
             background-repeat: no-repeat;
@@ -225,18 +475,32 @@
             background-attachment: fixed;
             background-size: cover;
             color: white;
-            padding: 5rem 5%;
+            padding: 4rem 5%;
             display: flex;
             align-items: center;
             justify-content: space-between; 
-            flex-wrap: wrap;
             gap: 3rem;
         }
          
-        .app-text { flex: 1; min-width: 280px; max-width: 600px; }
-        .app-text h2 { font-size: 2.8rem; margin-bottom: 1.2rem; line-height: 1.2; }
-        .app-text p { font-size: 1.1rem; margin-bottom: 2rem; color: #e8f5e9; }
-        .app-features { list-style: none; margin-bottom: 2.5rem; }
+        .app-text {
+            flex: 1.1;
+            min-width: 0;
+            max-width: 650px;
+        }
+        .app-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+        .app-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #e8f5e9;
+        }
+        .app-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
         .app-features li { 
             margin-bottom: 1.2rem; 
             display: flex; 
@@ -262,184 +526,151 @@
         .app-features li span {
             flex: 1;
         }
-        .download-btn { display: inline-block; padding: 14px 35px; background: white; color: var(--primary); text-decoration: none; font-weight: bold; border-radius: 30px; transition: all 0.3s; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .download-btn:hover { background: #e8f5e9; transform: translateY(-3px); }
+
+        .download-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .download-btn:hover {
+            background: #e8f5e9;
+            transform: translateY(-3px);
+        }
         
         /* CSS Phone Mockup */
-        .app-visual { flex: 1; min-width: 260px; display: flex; justify-content: center; }
+        .app-visual {
+            flex: 0.9;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         .phone-mockup {
             width: 280px;
             max-width: 100%;
-            height: 560px;
-            background: #111;
+            background: #2e3b43;
             border-radius: 40px;
-            border: 14px solid #222;
+            border: 12px solid #222;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
-        .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #222; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 10; }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 38%;
+            height: 20px;
+            background: #222;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 10;
+        }
+
         .phone-screen { 
             width: 100%; 
-            height: 100%; 
-            background: #000; 
-            padding-top: 25px;
-            display: flex; 
+            background: #2e3b43; 
+            padding-top: 20px;
             overflow: hidden; 
         }
 
         .app-screenshot {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            border-bottom-left-radius: 25px;
-            border-bottom-right-radius: 25px;
-        }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #f9f9f9;
-            min-width: 160px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 1;
-        }
-        .dropdown-content a {
-            color: #333;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-        }
-        .dropdown-content a:hover {
-            background-color: #ddd;
-        }
-        .dropdown:hover .dropdown-content {
+            height: auto;
             display: block;
         }
 
-        /* AWD Section with Parallax Background */
-        .awd-section {
-            background-image: url('awdback.webp');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-attachment: fixed;
+        /* 4. About Us Section */
+        .about-section {
+            width: 100%;
+            background-image: 
+                linear-gradient(rgba(20, 40, 30, 0.22), rgba(15, 23, 42, 0.28)),
+                url('back03.webp');
             background-size: cover;
-            padding: 3rem 2%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .awd-content {
-            background: rgba(0, 0, 0, 0.65);
-            color: white;
-            padding: 3rem;
-            border-radius: 15px;
-            max-width: 95%;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        /* Impact Section Layout */
-        .impact-section {
-            display: flex;
-            background: linear-gradient(#1F3C4E, #294F60);
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 3.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 3.5rem 2rem;
-            border-radius: 12px;
-            text-align: left;
-            gap: 3rem;
-        }
-
-        .impact-left {
-            flex: 1;
-        }
-
-        .impact-left h3 {
-            padding: 1rem;
-            font-size: 2.8rem;
-            line-height: 1.2;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 5rem 5%;
             color: #ffffff;
-            text-transform: none;
-            letter-spacing: 0;
         }
 
-        .impact-right {
-            flex: 1.2;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2.5rem;
-        }
-
-        .impact-card {
+        .about-subtitle {
+            color: #ffffff;
+            font-size: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
             text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            line-height: 1.35;
         }
 
-        .impact-icon {
-            width: 70px;
-            height: 70px;
-            background: #849c63;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 16px;
-            overflow: hidden;
-            margin-bottom: 15px;
-            font-size: 2rem; 
-            color: white;
-        }
-
-        .impact-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .impact-num {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #29b6f6;
-            margin: 5px 0;
-            line-height: 1;
-        }
-
-        .impact-text {
-            font-size: 0.95rem;
-            color: #e8f5e9;
-            line-height: 1.4;
-            text-indent: 0;
-            text-align: center;
-        }
-
-        .awd-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: white; 
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .awd-content p {
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: #e8f5e9;
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
             text-align: justify;
-            margin-top: 1.15rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about-content p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        .about-content p:last-child {
+            margin-bottom: 0;
         }
         
-        /* --- 7 Images Gallery Section --- */
+        /* 5. Partner Section */
+        .partner-section {
+            padding: 4rem 5%;
+            max-width: 90%;
+            margin: 2rem auto;
+            text-align: center;
+            background: #82ABE0;
+            border-radius: 12px;
+        }
+
+        .partner-subtitle {
+            color: #ffffff;
+            font-size: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .partner-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            text-align: justify;
+        }
+        .partner-content p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        .partner-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 6. Gallery & Mission/Vision Section */
         .gallery-section {
-            padding: 2rem 5%;
+            padding: 3rem 5%;
             text-align: center;
             line-height: 1.6;
             background-color: #1c2e0e; 
@@ -448,13 +679,227 @@
             background-position: center center;
             background-size: cover;
         }
+
+        .mission-vision-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .mv-card {
+            background: white;
+            width: 100%;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            text-align: justify;
+            border-bottom: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+        .mv-card:hover { transform: translateY(-5px); }
+        .mv-card h3 {
+            color: var(--dark);
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        .mv-card p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .mv-card p:last-child { margin-bottom: 0; }
+
+        .image-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 1.4%;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1300px;
+            margin: 1.5rem auto 0;
+        }
+
+        .img-card {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .img-card img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+            outline: 2px solid var(--primary-light);
+        }
+
+        /* 3. d-MRV Section */
+        .dmrv-section {
+            background: var(--bg);
+            padding: 4rem 5%;
+            border-top: 1px solid #e2ece4;
+            border-bottom: 1px solid #e2ece4;
+        }
+
+        .dmrv-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .dmrv-block + .dmrv-block {
+            margin-top: 3.5rem;
+        }
+
+        .dmrv-heading {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 3.2vw, 2.5rem);
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+
+        .dmrv-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(1rem, 1.4vw, 1.18rem);
+            font-weight: 600;
+            color: #2f3e34;
+            line-height: 1.55;
+            max-width: 1050px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* How It Works Flow Diagram Image Slot */
+        .dmrv-flow-slot {
+            width: 100%;
+            max-width: 1080px;
+            margin: 1.25rem auto 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .dmrv-flow-slot img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .dmrv-flow-placeholder {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.5rem;
+            aspect-ratio: 5 / 1;
+            min-height: 150px;
+            padding: 1.5rem 2rem;
+            color: var(--dark);
+            background: #eef5f0;
+            border: 2px dashed #8fb39b;
+            border-radius: 12px;
+        }
+
+        .dmrv-flow-placeholder .dmrv-placeholder-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--primary);
+        }
+
+        .dmrv-flow-placeholder .dmrv-placeholder-title {
+            color: var(--dark);
+        }
+
+        .dmrv-flow-placeholder .dmrv-placeholder-hint {
+            color: #415948;
+        }
+
+        .dmrv-flow-placeholder .dmrv-placeholder-hint code {
+            background: rgba(27, 94, 32, 0.1);
+            color: var(--dark);
+        }
+
+        /* Image Slots (Dark Green Panel Theme) */
+        .dmrv-image-slot {
+            width: 100%;
+            background: #0c2f1b;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(12, 47, 27, 0.16);
+        }
+
+        .dmrv-image-slot img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .dmrv-placeholder {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.75rem;
+            aspect-ratio: 16 / 7;
+            padding: 2rem;
+            color: #e6f4ea;
+            background: radial-gradient(circle at 50% 35%, #15472a 0%, #0c2f1b 75%);
+            border: 2px dashed rgba(134, 239, 172, 0.42);
+            border-radius: 12px;
+            margin: 0.75rem;
+        }
+
+        .dmrv-placeholder-icon {
+            width: 52px;
+            height: 52px;
+            color: #86efac;
+            opacity: 0.9;
+        }
+
+        .dmrv-placeholder-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .dmrv-placeholder-hint {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.92rem;
+            color: #b7dcc4;
+            max-width: 520px;
+            line-height: 1.5;
+        }
+
+        .dmrv-placeholder-hint code {
+            font-family: Consolas, 'Courier New', monospace;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ecfdf5;
+            padding: 0.15rem 0.45rem;
+            border-radius: 5px;
+            font-size: 0.88em;
+        }
         
         /* Enhanced Footer & Contact Us */
         .site-footer {
             background: #111;
             color: #ddd;
             padding: 4rem 5% 1.5rem;
-            margin-top: 0rem;
+            margin-top: 0;
         }
         .footer-container {
             display: flex;
@@ -510,10 +955,20 @@
 
         /* --- Responsive Fixes for Tablet & Mobile Backgrounds & Images --- */
         @media (max-width: 1024px) {
-            /* Prevents zoomed/broken background images on mobile browsers (iOS/Android) */
             .services-section,
             .awd-section,
-            .app-section {
+            .app-section,
+            .about-section {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Prevent iOS Safari fixed-background zoom issue on any touch device */
+        @supports (-webkit-touch-callout: none) {
+            .services-section,
+            .awd-section,
+            .app-section,
+            .about-section {
                 background-attachment: scroll;
             }
         }
@@ -522,59 +977,98 @@
             .impact-section {
                 flex-direction: column;
                 text-align: center;
-                padding: 2rem 1rem;
+                padding: 1.5rem 1rem;
             }
             .impact-left h3 {
                 font-size: 2.2rem;
-                margin-bottom: 1rem;
+                margin-bottom: 0.5rem;
             }
             .impact-right {
                 grid-template-columns: 1fr 1fr;
                 width: 100%;
             }
             .awd-content {
-                padding: 1.5rem;
+                padding: 2rem 4%;
             }
-            .mission-vision-wrapper {
-                padding: 0.5rem 0;
+            .dmrv-section {
+                padding: 3rem 4%;
+            }
+            .dmrv-block + .dmrv-block {
+                margin-top: 2.5rem;
+            }
+            .app-section {
+                flex-direction: column;
+                padding: 3rem 5%;
+                gap: 2.2rem;
+            }
+            .app-text {
+                max-width: 100%;
+            }
+            .app-visual {
+                width: 100%;
             }
             .mv-card {
-                padding: 1.25rem;
+                padding: 1.5rem;
             }
         }
 
         @media (max-width: 600px) {
+            .section-title {
+                font-size: 1.9rem;
+                margin-bottom: 1.2rem;
+            }
             .services-section {
-                padding: 2rem 0;
+                padding: 1.75rem 0;
             }
             .slider-container {
                 width: 94%;
-                height: 48vh;
-                min-height: 300px;
+                height: clamp(240px, 56vw, 340px);
+                border-radius: 12px;
             }
             .slide-content {
-                padding: 0 36px;
+                padding: 0 38px;
             }
             .slide-content h2 {
-                font-size: 1.4rem;
+                font-size: 1.25rem;
+                margin-bottom: 6px;
             }
             .slide-content p {
-                font-size: 0.95rem;
+                font-size: 0.9rem;
+                line-height: 1.4;
             }
             .slider-arrow {
-                font-size: 1.4rem;
-                padding: 10px 12px;
+                font-size: 1.3rem;
+                padding: 8px 11px;
             }
-            .image-row {
-                gap: 1%;
+            .slider-nav {
+                bottom: 12px;
+                gap: 8px;
             }
-            .img-card img {
-                border-radius: 4px;
+            .dot {
+                width: 10px;
+                height: 10px;
             }
-            .about-section,
-            .partner-section {
-                max-width: 95%;
+            .impact-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 12px;
+            }
+            .dmrv-section {
                 padding: 2.5rem 4%;
+            }
+            .dmrv-flow-slot {
+                margin: 1rem auto 1.5rem;
+            }
+            .dmrv-flow-placeholder {
+                aspect-ratio: auto;
+                min-height: 140px;
+                padding: 1.25rem 1rem;
+            }
+            .dmrv-placeholder {
+                aspect-ratio: auto;
+                min-height: 220px;
+                padding: 1.5rem 1rem;
+                margin: 0.5rem;
             }
             .app-text h2 {
                 font-size: 2rem;
@@ -586,10 +1080,38 @@
                 width: auto;
             }
             .phone-mockup {
-                width: 240px;
-                height: 480px;
-                border-width: 10px;
+                width: min(240px, 72vw);
+                border-width: 9px;
                 border-radius: 32px;
+            }
+            .about-section {
+                width: 100%;
+                padding: 3rem 4%;
+            }
+            .about-subtitle,
+            .partner-subtitle {
+                font-size: 1.35rem;
+                margin-bottom: 1.25rem;
+            }
+            .about-content,
+            .partner-content {
+                padding: 1.25rem;
+            }
+            .partner-section {
+                max-width: 94%;
+                padding: 2.5rem 4%;
+            }
+            .gallery-section {
+                padding: 2rem 3%;
+            }
+            .mv-card {
+                padding: 1.25rem 0.9rem;
+            }
+            .image-row {
+                gap: 1%;
+            }
+            .img-card img {
+                border-radius: 4px;
             }
         }
 
@@ -602,29 +1124,23 @@
 </head>
 <body id="home">
 
-    <h1 class="heading1">Krishi Prakriti</h1>
-
     <nav>
+        <a href="#home" class="heading1"><img src="name.webp" alt="KRISHI PRAKRITI" width="233" height="40"></a>
         <div class="nav-links">
-            <a href="#home">Home</a>
+            <a href="#home">HOME</a>
             <div class="dropdown">
-                <a href="#" class="dropbtn">Services ▾</a>
+                <a href="#" class="dropbtn">SERVICES ▾</a>
                 <div class="dropdown-content">
                     <a href="awd.html">AWD</a>
-                    <a href="waste.html">Agricultural Waste Management</a>
+                    <a href="dmrv.html">d-MRV</a>
                     <a href="app.html">Crop Health Monitoring</a>
-                    <a href="drone.html">Drone Service</a>
+                    <a href="drone.html">Drone Services</a>
+                    <a href="waste.html">Agricultural Waste Management</a>
                 </div>
             </div>
             
-            <a href="#about">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            
-            <div class="lang-selector">
-                <select id="language" onchange="changeLanguage()">
-                    <option value="en">English</option>
-                </select>
-            </div>
+            <a href="#about">ABOUT US</a>
+            <a href="contact.html">CONTACT US</a>
         </div>
     </nav>
 
@@ -635,15 +1151,15 @@
             <div class="slide active" style="background-image: url('images/1st.webp');" onclick="window.location.href='awd.html'">
                 <div class="slide-content">
                     <h2>Sustainable Agriculture</h2>
-                    <p>Building a sustainable India through innovation and climate action. <br> Covering Alternate Wetting and Drying (AWD) and Agricultural Waste Management.</p>
+                    <p>Building a sustainable India through innovation and climate action,<br>covering Alternate Wetting and Drying (AWD) and Agricultural Waste Management.</p>
                 </div>
             </div>
             
             <!-- Slide 1 -->
             <div class="slide" style="background-image: url('images/2nd.webp');" onclick="window.location.href='app.html'">
                 <div class="slide-content">
-                    <h2>AI Based Application for Crop Health Monitoring</h2>
-                    <p>Crop disease detection<br>Hazard alerts<br>Weather forecasting <br>AI assistant.</p>
+                    <h2>AI-Based Application for Crop Health Monitoring</h2>
+                    <p>Crop disease detection<br>Hazard alerts<br>Weather forecasting<br>AI assistant</p>
                 </div>
             </div>
             
@@ -651,7 +1167,7 @@
             <div class="slide" style="background-image: url('images/4th.webp');" onclick="window.location.href='drone.html'">
                 <div class="slide-content">
                     <h2>Drone Technology</h2>
-                    <p>Promotes drone technology for precision spraying of pesticides and fertilisers, enabling targeted and efficient farm input application.</p>
+                    <p>Promoting drone technology for precision spraying of pesticides and fertilizers, enabling targeted and efficient farm input application.</p>
                 </div>
             </div>
             
@@ -666,12 +1182,11 @@
         </div>
     </section>
 
-    <!-- AWD Section -->
+    <!-- 2. AWD Section -->
     <section class="awd-section" id="awd">
         <div class="awd-content">
             <h2>Alternate Wetting and Drying (AWD)</h2>
-            <p>Alternate Wetting and Drying (AWD)
-KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a climate-smart rice cultivation technique that conserves water, reduces methane emissions, and minimizes the environmental footprint of paddy farming.</p>
+            <p>KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a climate-smart rice cultivation technique that conserves water, reduces methane emissions, and minimizes the environmental footprint of paddy farming.</p>
             <p>By optimizing irrigation practices and avoiding continuous flooding, AWD helps conserve valuable water resources, reduce greenhouse gas emissions, improve water-use efficiency, and strengthen climate resilience.</p>
             <p>Through farmer engagement and sustainable field practices, we aim to transform rice cultivation into a more resource-efficient and climate-friendly agricultural system while creating opportunities for high-integrity carbon credits and additional farmer income.</p>
 
@@ -682,79 +1197,91 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
                 <div class="impact-right">
                     <!-- Stat 1 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd1.png" alt="GHG"></div>
+                        <div class="impact-icon"><img src="pics/awd1.webp" alt="GHG"></div>
                         <div class="impact-num">0.1M</div>
-                        <div class="impact-text">tonnes of GHG<br>reductions/year<br>Will happen</div>
+                        <div class="impact-text">tonnes of GHG<br>reductions per year</div>
                     </div>
                     <!-- Stat 2 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd2.png" alt="Water"></div>
+                        <div class="impact-icon"><img src="pics/awd2.webp" alt="Water"></div>
                         <div class="impact-num">4B</div>
-                        <div class="impact-text">liters of water will<br>save/1000ha/season</div>
+                        <div class="impact-text">liters of water<br>saved / 1,000 ha / season</div>
                     </div>
                     <!-- Stat 3 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd3.png" alt="Youth"></div>
+                        <div class="impact-icon"><img src="pics/awd3.webp" alt="Youth"></div>
                         <div class="impact-num">1K+</div>
-                        <div class="impact-text">youth<br>employment/10000ha</div>
+                        <div class="impact-text">youth<br>employment / 10,000 ha</div>
                     </div>
                     <!-- Stat 4 -->
                     <div class="impact-card">
-                        <div class="impact-icon"><img src="pics/awd4.png" alt="Women"></div>
+                        <div class="impact-icon"><img src="pics/awd4.webp" alt="Women"></div>
                         <div class="impact-num">100+</div>
-                        <div class="impact-text">women<br>empowerment/1000ha</div>
+                        <div class="impact-text">women<br>empowered / 1,000 ha</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. About Us Section -->
-    <section class="about-section" id="about">
-        <h2 class="section-title">About Us</h2>
-        <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
-        
-        <div class="about-content">
-            <p><strong>KRISHI PRAKRITI</strong> is an Agri-Tech initiative, we are committed to transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
-            <p>We work across multiple areas of agricultural development, including sustainable rice cultivation, agricultural waste management, carbon project development, drone technology, IoT-based monitoring, post-harvest management, cold storage design, and digital solutions for agricultural organizations.</p>
-        </div>
-    </section>
+    <!-- 3. d-MRV Section (Directly After AWD) -->
+    <section class="dmrv-section" id="dmrv">
+        <div class="dmrv-inner">
+            <!-- Overview Block -->
+            <div class="dmrv-block">
+                <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 class="dmrv-heading">d-MRV</h2>
+                        <p class="dmrv-subtitle" style="margin-bottom: 0;">End-to-end ground-truth digitization: from physical field inspection and polygon mapping to continuous Geospatial data integration.</p>
+                    </div>
+                    <a href="dmrv.html" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #14532d; color: #ffffff; text-decoration: none; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 0.72rem 1.35rem; border-radius: 8px; white-space: nowrap; box-shadow: 0 6px 18px rgba(20, 83, 45, 0.22); transition: background-color 0.2s ease, transform 0.2s ease;">Explore d-MRV →</a>
+                </div>
 
-    <section class="partner-section" id="partner">
-        <h2 class="section-title">PARTNER WITH US</h2>
-        <h2 style="color: white; font-size: 32px; padding: 2rem 5%; max-width: 90%; margin: 0 auto; text-align: center; margin-bottom: 1.5rem;">Let's Collaborate to Create a Sustainable Agricultural Future.</h2>
-        <div class="partner-content">
-            <p>At <strong>KRISHI PRAKRITI</strong>, we believe that collaboration is the foundation of innovation and sustainable development. We welcome partnerships with organizations, institutions, businesses, investors, researchers, and individuals who share our vision of transforming agriculture through technology, sustainability, and inclusive growth.</p>
-            <p>We are committed to building strong partnerships that turn innovative ideas into practical solutions, create economic opportunities for rural communities, empower farmers, and contribute to global sustainability.</p>
-        </div>
-    </section>
-
-    <!-- 7 Images Gallery & Mission/Vision Section -->
-    <section class="gallery-section" id="gallery">
-        <div class="mission-vision-wrapper">
-            <!-- Mission Card -->
-            <div class="mv-card">
-                <h3>Our Mission</h3>
-                <p>Our mission goes beyond transforming agriculture; it is about transforming lives, restoring our relationship with nature, and creating a sustainable future for generations to come.</p>
-                <p>Through innovation, collaboration, and collective action, we strive to turn today's agricultural challenges into tomorrow's opportunities, making sustainability not just a global goal, but a reality on the ground.</p>
+                <!-- Drop your d-MRV overview image at images/dmrv-overview.webp (or update src extension if using .png/.jpg) -->
+                <div class="dmrv-image-slot">
+                    <img src="images/dmrv-overview.webp" alt="d-MRV overview: Every field is mapped, Every boundary is exact, Every crop is monitored, Every farm is digitized" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="dmrv-placeholder">
+                        <svg class="dmrv-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <path d="M21 15l-5-5L5 21"></path>
+                        </svg>
+                        <div class="dmrv-placeholder-title">d-MRV Overview Image</div>
+                        <div class="dmrv-placeholder-hint">Place your image at <code>images/dmrv-overview.webp</code> (or update the <code>src</code> path for <code>.png</code> / <code>.jpg</code>).</div>
+                    </div>
+                </div>
             </div>
-            <br>
-            <!-- Vision Card -->
-            <div class="mv-card">
-                <h3>Our Vision</h3>
-                <p style="font-size: 1.15rem; color: var(--dark-text); font-style: italic;">"To build a sustainable, technology-enabled, and economically inclusive agricultural ecosystem. We envision a future where innovation reaches every farmer and rural community, natural resources are responsibly managed, agricultural emissions are reduced, and economic opportunities are accessible to all.</p>
-                <p style="font-size: 1.15rem; color: var(--dark-text); font-style: italic;">Our vision is to translate the United Nations Sustainable Development Goals (SDGs) into meaningful, measurable action through innovative agricultural initiatives that empower communities, protect the environment, and build a more sustainable globe."</p>
-            
-                <h3 style="color: black; margin-top: 1.5rem;">Contributing to the UN Sustainable Development Goals</h3>
-                
-                <div class="image-row">
-                    <div class="img-card"><img src="pics/Picture1.png" alt="Image 1"></div>
-                    <div class="img-card"><img src="pics/Picture2.png" alt="Image 2"></div>
-                    <div class="img-card"><img src="pics/Picture3.png" alt="Image 3"></div>
-                    <div class="img-card"><img src="pics/Picture4.png" alt="Image 4"></div>
-                    <div class="img-card"><img src="pics/Picture5.png" alt="Image 5"></div>
-                    <div class="img-card"><img src="pics/Picture6.png" alt="Image 6"></div>
-                    <div class="img-card"><img src="pics/Picture7.png" alt="Image 7"></div>
+
+            <!-- How It Works Block -->
+            <div class="dmrv-block">
+                <h2 class="dmrv-heading">How it works</h2>
+
+                <!-- Drop your How It Works process flow diagram at images/dmrv-flow.webp (or update src extension if using .png/.jpg) -->
+                <div class="dmrv-flow-slot">
+                    <img src="images/dmrv-flow.webp" alt="d-MRV process flow: Polygon mapping and Geospatial Data integration, Field data logging, Data interpretation, Audit ready data export" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="dmrv-flow-placeholder">
+                        <svg class="dmrv-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <path d="M21 15l-5-5L5 21"></path>
+                        </svg>
+                        <div class="dmrv-placeholder-title">How It Works Flow Image</div>
+                        <div class="dmrv-placeholder-hint">Place your image at <code>images/dmrv-flow.webp</code> (or update the <code>src</code> path for <code>.png</code> / <code>.jpg</code>).</div>
+                    </div>
+                </div>
+
+                <!-- Drop your d-MRV workflow image at images/dmrv-workflow.webp (or update src extension if using .png/.jpg) -->
+                <div class="dmrv-image-slot">
+                    <img src="images/dmrv-workflow.webp" alt="d-MRV workflow: 01 Walk and map polygon, 02 Continuous field data logging, 03 In-app data and polygon integration, 04 Audit-ready export" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="dmrv-placeholder">
+                        <svg class="dmrv-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <path d="M21 15l-5-5L5 21"></path>
+                        </svg>
+                        <div class="dmrv-placeholder-title">d-MRV Workflow Image</div>
+                        <div class="dmrv-placeholder-hint">Place your image at <code>images/dmrv-workflow.webp</code> (or update the <code>src</code> path for <code>.png</code> / <code>.jpg</code>).</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -764,7 +1291,7 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
     <section class="app-section" id="app">
         <div class="app-text">
             <h2>Instant Crop Disease Detection</h2>
-            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyses images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
+            <p>Identify crop diseases early and make smarter crop management decisions with KRISHI PRAKRITI’s AI-powered mobile application. Our intelligent crop health monitoring system analyzes images of crop leaves to detect potential diseases, identify symptoms, and recommend suitable management practices, helping farmers protect their crops and minimize yield losses.</p>
             <ul class="app-features">
                 <li>
                     <strong>Instant Disease Detection:</strong>  
@@ -779,7 +1306,6 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
                     <span>Provides disease-specific remedies and crop management suggestions to support timely and informed decision-making.</span>
                 </li>
             </ul>
-            <a href="#download" class="download-btn">Explore App Features</a>
         </div>
         
         <div class="app-visual">
@@ -787,6 +1313,58 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
                 <div class="phone-notch"></div>
                 <div class="phone-screen">
                     <img src="appimg.webp" alt="Krishi Prakriti App Screenshot" class="app-screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. About Us Section -->
+    <section class="about-section" id="about">
+        <h2 class="section-title" style="color: white">About Us</h2>
+        <h2 class="about-subtitle">Connecting People, Nature, and Technology to Drive Global Sustainability</h2>
+        
+        <div class="about-content">
+            <p><strong>KRISHI PRAKRITI</strong> is an Agri-Tech initiative committed to transforming the agricultural sector through innovative technologies, sustainable farming practices, and affordable digital solutions.</p>
+            <p>We work across multiple areas of agricultural development, including sustainable rice cultivation, agricultural waste management, carbon project development, drone technology, IoT-based monitoring, post-harvest management, cold storage design, and digital solutions for agricultural organizations.</p>
+        </div>
+    </section>
+
+    <!-- 6. Partner Section -->
+    <section class="partner-section" id="partner">
+        <h2 class="section-title">PARTNER WITH US</h2>
+        <h2 class="partner-subtitle">Let's Collaborate to Create a Sustainable Agricultural Future.</h2>
+        <div class="partner-content">
+            <p>At <strong>KRISHI PRAKRITI</strong>, we believe that collaboration is the foundation of innovation and sustainable development. We welcome partnerships with organizations, institutions, businesses, investors, researchers, and individuals who share our vision of transforming agriculture through technology, sustainability, and inclusive growth.</p>
+            <p>We are committed to building strong partnerships that turn innovative ideas into practical solutions, create economic opportunities for rural communities, empower farmers, and contribute to global sustainability.</p>
+        </div>
+    </section>
+
+    <!-- 7. Gallery & Mission/Vision Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="mission-vision-wrapper">
+            <!-- Mission Card -->
+            <div class="mv-card">
+                <h3>Our Mission</h3>
+                <p>Our mission goes beyond transforming agriculture; it is about transforming lives, restoring our relationship with nature, and creating a sustainable future for generations to come.</p>
+                <p>Through innovation, collaboration, and collective action, we strive to turn today's agricultural challenges into tomorrow's opportunities, making sustainability not just a global goal, but a reality on the ground.</p>
+            </div>
+            <br>
+            <!-- Vision Card -->
+            <div class="mv-card">
+                <h3>Our Vision</h3>
+                <p style="font-size: 1.15rem; color: var(--text); font-style: italic;">"To build a sustainable, technology-enabled, and economically inclusive agricultural ecosystem. We envision a future where innovation reaches every farmer and rural community, natural resources are responsibly managed, agricultural emissions are reduced, and economic opportunities are accessible to all.</p>
+                <p style="font-size: 1.15rem; color: var(--text); font-style: italic;">Our vision is to translate the United Nations Sustainable Development Goals (SDGs) into meaningful, measurable action through innovative agricultural initiatives that empower communities, protect the environment, and build a more sustainable globe."</p>
+            
+                <h3 style="color: black; margin-top: 1.5rem;">Contributing to the UN Sustainable Development Goals</h3>
+                
+                <div class="image-row">
+                    <div class="img-card"><img src="pics/Picture1.webp" alt="SDG 1"></div>
+                    <div class="img-card"><img src="pics/Picture2.webp" alt="SDG 2"></div>
+                    <div class="img-card"><img src="pics/Picture3.webp" alt="SDG 3"></div>
+                    <div class="img-card"><img src="pics/Picture4.webp" alt="SDG 4"></div>
+                    <div class="img-card"><img src="pics/Picture5.webp" alt="SDG 5"></div>
+                    <div class="img-card"><img src="pics/Picture6.webp" alt="SDG 6"></div>
+                    <div class="img-card"><img src="pics/Picture7.webp" alt="SDG 7"></div>
                 </div>
             </div>
         </div>
@@ -808,6 +1386,7 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#gallery">Sustainability Goals</a></li>
                     <li><a href="awd.html">AWD</a></li>
+                    <li><a href="dmrv.html">d-MRV</a></li>
                     <li><a href="waste.html">Agricultural Waste Management</a></li>
                     <li><a href="app.html">Crop Health Monitoring</a></li>
                     <li><a href="drone.html">Drone Services</a></li>
@@ -818,17 +1397,17 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
             <div class="footer-section">
                 <h3>Contact Us</h3>
                 <ul>
-                    <li>📍 Indian Institute of Technology Kharagpur, West Bengal</li>
-                    <li>📞 +91 99999 99999</li>
-                    <li>✉️ info@krishiprakriti.com</li>
-                    <li>🌐 www.krishiprakriti.com</li>
+                    <li>📍 Kharagpur, West Bengal</li>
+                    <li>✉️ mail@krishiprakriti.com</li>
+                    <li>🌐 krishiprakriti.com</li>
+                    <li>🔗 <a href="https://www.linkedin.com/company/krishi-prakriti/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 </ul>
             </div>
         </div>
         
         <!-- Copyright -->
         <div class="footer-bottom">
-            <p>© 2026 Krishi Prakriti. All rights reserved.</p>
+            <p>© 2026 KRISHI PRAKRITI PVT. LTD. All rights reserved.</p>
         </div>
     </footer>
     
@@ -853,11 +1432,23 @@ KRISHI PRAKRITI promotes <strong>Alternate Wetting and Drying (AWD)</strong>, a 
         function startTimer() { slideTimer = setInterval(autoNextSlide, 5000); }
         function resetTimer() { clearInterval(slideTimer); startTimer(); }
         startTimer();
+        
+        // --- Mobile Dropdown Toggle ---
+        const dropdown = document.querySelector('.dropdown');
+        const dropbtn = document.querySelector('.dropbtn');
 
-        function changeLanguage() {
-            const lang = document.getElementById("language").value;
-            console.log("Language switched to: " + lang);
-        }
+        dropbtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+        
     </script>
 </body>
 </html>
