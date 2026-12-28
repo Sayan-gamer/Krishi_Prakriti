@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drone Services - KRISHI PRAKRITI</title>
+    <title>Drone Technology - KRISHI PRAKRITI</title>
+    <meta name="description" content="Krishi Prakriti Drone Technology: precision site-specific application, AI-powered crop health monitoring, and rural drone entrepreneurship.">
 
     <!-- Earthy Editorial Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -19,6 +20,8 @@
 
             --brand-dark: #1b362b;
             --brand-sage: #3d6352;
+            --brand-gold: #d49b27;
+            --brand-teal: #2b7a94;
             --brand-primary: #b85d2b;
             --brand-hover: #9a4a1f;
             --brand-tint: #f3ece0;
@@ -47,6 +50,12 @@
             overflow-x: hidden;
         }
 
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
         h1, h2, h3, h4 {
             font-family: 'Fraunces', Georgia, serif;
             color: var(--text-heading);
@@ -55,15 +64,17 @@
             font-weight: 600;
         }
 
-        /* --- Sticky Top Navigation --- */
+        /* --- Sticky Top Navigation (Matched to AWD Page) --- */
         .navbar {
             position: sticky;
             top: 0;
             z-index: 100;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
             width: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .heading1 {
@@ -77,7 +88,7 @@
         .heading1 img {
             height: 40px;
             width: auto;
-            max-width: min(250px, 55vw);
+            max-width: min(250px, 60vw);
             display: block;
             object-fit: contain;
         }
@@ -90,7 +101,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
         }
 
         .nav-links {
@@ -115,6 +125,21 @@
         .nav-home {
             font-weight: 600 !important;
             color: var(--brand-dark) !important;
+        }
+
+        .navbar .btn-primary {
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
+            background-color: var(--brand-primary);
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(184, 93, 43, 0.2);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .navbar .btn-primary:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(184, 93, 43, 0.28);
         }
 
         .btn-primary {
@@ -144,7 +169,7 @@
             justify-content: center;
             background-color: rgba(255, 255, 255, 0.08);
             color: #faf8f5 !important;
-            border: 1.5px solid rgba(250, 248, 245, 0.45);
+            border: 1.5px solid rgba(250, 248, 245, 0.5);
             text-decoration: none;
             padding: 0.8rem 1.8rem;
             border-radius: 999px;
@@ -158,10 +183,10 @@
             border-color: #faf8f5;
         }
 
-        /* --- Full-Width Hero --- */
+        /* --- Full-Width Hero (Slide 1) --- */
         .hero {
             width: 100%;
-            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.55), rgba(44, 34, 24, 0.62)), url('drone/title.webp');
+            background-image: linear-gradient(125deg, rgba(27, 54, 43, 0.78), rgba(24, 34, 26, 0.68)), url('drone/title.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -174,24 +199,34 @@
             margin: 0 auto;
         }
 
-        .hero h1 {
-            color: #faf8f5;
-            font-size: clamp(2.2rem, 4.8vw, 3.8rem);
-            font-weight: 700;
-            max-width: 860px;
+        .hero-eyebrow {
+            display: inline-block;
+            color: #f3c862;
+            background: rgba(27, 54, 43, 0.55);
+            border: 1px solid rgba(243, 200, 98, 0.42);
+            border-radius: 999px;
+            padding: 0.4rem 1.1rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
             margin-bottom: 1.4rem;
         }
 
-        .hero p {
-            color: #e7e2d8;
-            font-size: 1.12rem;
+        .hero h1 {
+            color: #faf8f5;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 700;
             max-width: 820px;
-            margin-bottom: 1.25rem;
-            text-align: justify;
+            margin-bottom: 1.35rem;
+            line-height: 1.1;
         }
 
-        .hero p:last-of-type {
-            margin-bottom: 2.5rem;
+        .hero p {
+            color: #e9e4da;
+            font-size: 1.12rem;
+            max-width: 780px;
+            margin-bottom: 2.3rem;
+            line-height: 1.72;
         }
 
         .hero-actions {
@@ -200,16 +235,26 @@
             gap: 1rem;
         }
 
-        /* --- Full-Width Section Band --- */
+        /* --- Shared Section Band Styles --- */
         .section-band {
             width: 100%;
-            padding: 5.5rem 3rem;
+            padding: 5.25rem 3rem;
             border-bottom: 1px solid var(--border-subtle);
             scroll-margin-top: 80px;
         }
 
-        .band-white {
+        .band-cream {
             background-color: var(--bg-cream);
+        }
+
+        .band-sand {
+            background-color: var(--bg-sand);
+        }
+
+        .band-forest {
+            background-color: var(--brand-dark);
+            color: #faf8f5;
+            border-bottom: none;
         }
 
         .section-inner {
@@ -218,90 +263,301 @@
             margin: 0 auto;
         }
 
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--brand-gold);
+            margin-bottom: 0.65rem;
+        }
+
         .section-inner h2 {
-            font-size: clamp(1.9rem, 3vw, 2.5rem);
-            margin-bottom: 2.5rem;
+            font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+            color: var(--brand-dark);
+            margin-bottom: 0.9rem;
         }
 
-        /* --- Plain Editorial Service Grid --- */
-        .grid-2 {
+        .band-forest .section-inner h2 {
+            color: #faf8f5;
+        }
+
+        .section-lead {
+            font-size: 1.08rem;
+            color: var(--text-body);
+            max-width: 760px;
+            margin-bottom: 2.75rem;
+        }
+
+        .band-forest .section-lead {
+            color: #d6e2db;
+        }
+
+        /* --- Slide 2: Three Pillars Overview --- */
+        .focus-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
         }
 
-        .service-item {
-            background: none;
-            padding: 0;
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
+        .focus-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 5px solid var(--brand-dark);
+            border-radius: 14px;
+            padding: 1.9rem 1.75rem;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
             display: flex;
             flex-direction: column;
-        }
-
-        .service-item h3 {
-            font-size: 1.3rem;
-            color: var(--brand-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .service-item p {
-            font-size: 1rem;
-            color: var(--text-body);
-            text-align: justify;
-            margin-bottom: 0;
-        }
-
-        /* --- 3-in-1-Row Image Gallery Below Service Texts --- */
-        .service-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            margin-top: 3rem;
-        }
-
-        .service-gallery img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid var(--border-subtle);
-            display: block;
+            gap: 0.55rem;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .service-gallery img:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(28, 25, 23, 0.1);
+        .focus-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(28, 25, 23, 0.09);
         }
 
-        /* --- Bottom CTA Banner --- */
+        .focus-card.pillar-1 { border-left-color: #3b7a2a; }
+        .focus-card.pillar-2 { border-left-color: #1e7556; }
+        .focus-card.pillar-3 { border-left-color: #1b362b; }
+
+        .focus-num {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .pillar-1 .focus-num { color: #3b7a2a; }
+        .pillar-2 .focus-num { color: #1e7556; }
+        .pillar-3 .focus-num { color: #1b362b; }
+
+        .focus-card.pillar-1 h3 { color: #27571d; }
+        .focus-card.pillar-2 h3 { color: #14533e; }
+        .focus-card.pillar-3 h3 { color: #1b362b; }
+
+        .focus-card h3 {
+            font-size: 1.42rem;
+            color: var(--brand-dark);
+        }
+
+        .focus-card p {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* --- Slides 3, 4, 5: Alternating Pillar Deep-Dives --- */
+        .pillar-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5rem;
+        }
+
+        .pillar-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+            gap: 3.25rem;
+            align-items: center;
+            scroll-margin-top: 96px;
+        }
+
+        .pillar-row.is-reversed {
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        }
+
+        .pillar-row.is-reversed .pillar-media {
+            order: -1;
+        }
+
+        .pillar-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #2e5940;
+            margin-bottom: 0.55rem;
+        }
+
+        .pillar-content h3 {
+            font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+            color: var(--brand-dark);
+            margin-bottom: 0.55rem;
+        }
+
+        .pillar-subtitle {
+            font-size: 1.06rem;
+            color: var(--text-muted);
+            margin-bottom: 1.35rem;
+        }
+
+        .pillar-statement {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.22rem, 1.9vw, 1.48rem);
+            font-weight: 600;
+            color: var(--brand-dark);
+            line-height: 1.35;
+            padding-left: 1rem;
+            border-left: 4px solid #2e5940;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Distinct green palettes per pillar */
+        #pillar-1 .pillar-tag { color: #3b7a2a; }
+        #pillar-1 .pillar-content h3 { color: #27571d; }
+        #pillar-1 .pillar-statement { color: #27571d; border-left-color: #3b7a2a; }
+
+        #pillar-2 .pillar-tag { color: #1e7556; }
+        #pillar-2 .pillar-content h3 { color: #14533e; }
+        #pillar-2 .pillar-statement { color: #14533e; border-left-color: #1e7556; }
+
+        #pillar-3 .pillar-tag { color: #2e5940; }
+        #pillar-3 .pillar-content h3 { color: #1b362b; }
+        #pillar-3 .pillar-statement { color: #1b362b; border-left-color: #1b362b; }
+
+        .pillar-content p.pillar-desc {
+            font-size: 1.02rem;
+            color: var(--text-body);
+            line-height: 1.72;
+        }
+
+        .pillar-media {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 14px 36px rgba(27, 54, 43, 0.1);
+            background-color: var(--bg-sand);
+        }
+
+        .pillar-media img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .pillar-media:hover img {
+            transform: scale(1.02);
+        }
+
+        /* --- Slide 6: Potential Impact Metrics --- */
+        #impact {
+            background: linear-gradient(135deg, #214e3a 0%, #163628 100%);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+        }
+
+        .impact-card {
+            background-color: rgba(250, 248, 245, 0.07);
+            border: 1px solid rgba(250, 248, 245, 0.18);
+            border-radius: 18px;
+            padding: 2.5rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .impact-stat {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2.8rem, 4.8vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        .impact-card.stat-gold .impact-stat { color: #f3c862; }
+        .impact-card.stat-teal .impact-stat { color: #7dd3e8; }
+
+        .impact-label {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #faf8f5;
+        }
+
+        .impact-card p {
+            font-size: 1rem;
+            color: #d6e2db;
+            max-width: 440px;
+        }
+
+        /* --- Slide 7: How We Create Value Chevron Flow --- */
+        .value-flow {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.4rem;
+            align-items: stretch;
+        }
+
+        .chevron-step {
+            position: relative;
+            padding: 1.65rem 1.75rem 1.65rem 2.35rem;
+            color: #ffffff;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 92px;
+            clip-path: polygon(0% 0%, calc(100% - 26px) 0%, 100% 50%, calc(100% - 26px) 100%, 0% 100%, 26px 50%);
+            transition: transform 0.25s ease;
+        }
+
+        .chevron-step:hover {
+            transform: translateY(-3px);
+        }
+
+        .chevron-step.step-assess  { background-color: #6f8f4e; }
+        .chevron-step.step-deploy  { background-color: #3d6352; }
+        .chevron-step.step-analyse { background-color: #2b7a94; }
+        .chevron-step.step-improve { background-color: #1b362b; }
+
+        /* --- Slide 8: Closing Vision & Collaborate CTA --- */
         .cta-band {
             width: 100%;
-            background-color: var(--brand-tint);
-            padding: 4rem 3rem;
-            border-top: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, #1b362b 0%, #142a21 100%);
+            padding: 4.75rem 3rem;
+            color: #faf8f5;
         }
 
         .cta-inner {
             max-width: 1360px;
             margin: 0 auto;
-            background-color: var(--bg-card);
-            padding: 3rem 3.5rem;
-            border-radius: 22px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 8px 28px rgba(28, 25, 23, 0.04);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 2rem;
+            gap: 2.25rem;
+        }
+
+        .cta-text {
+            max-width: 780px;
         }
 
         .cta-text h2 {
-            font-size: clamp(1.65rem, 2.6vw, 2.15rem);
-            color: var(--brand-dark);
+            font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+            color: #faf8f5;
+            margin-bottom: 0.9rem;
+            line-height: 1.18;
+        }
+
+        .cta-text p {
+            color: #d6e2db;
+            font-size: 1.08rem;
+            line-height: 1.7;
         }
 
         /* --- Footer --- */
@@ -316,67 +572,86 @@
         }
 
         /* --- Responsive --- */
+        @media (max-width: 960px) {
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+            .pillar-row,
+            .pillar-row.is-reversed {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+            }
+            .pillar-row.is-reversed .pillar-media {
+                order: 0;
+            }
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            .value-flow {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            .chevron-step {
+                clip-path: none;
+                border-radius: 12px;
+                padding: 1.15rem 1.5rem;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding: 0.85rem 1.25rem;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 1.25rem;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 4px;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
         @media (max-width: 850px) {
-            .nav-inner, .hero, .section-band, .cta-band, footer {
+            .hero, .section-band, .cta-band, footer {
                 padding-left: 1.5rem;
                 padding-right: 1.5rem;
             }
             .hero {
-                padding-top: 4rem;
-                padding-bottom: 4rem;
+                padding-top: 4.25rem;
+                padding-bottom: 4.25rem;
             }
             .section-band {
-                padding-top: 3.5rem;
-                padding-bottom: 3.5rem;
-            }
-            .cta-inner {
-                padding: 2rem 1.5rem;
-            }
-            .nav-links a:not(.nav-home):not(.btn-primary) {
-                display: none;
-            }
-            .nav-links {
-                gap: 1.25rem;
-            }
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-            .service-gallery {
-                grid-template-columns: 1fr;
-                gap: 1rem;
+                padding-top: 3.75rem;
+                padding-bottom: 3.75rem;
             }
         }
 
         @media (max-width: 600px) {
-            .nav-inner {
-                padding: 0.85rem 1rem;
-                gap: 0.5rem;
-            }
-            .heading1 img {
-                height: 30px;
-            }
-            .nav-links {
-                gap: 0.75rem;
-            }
-            .nav-links a {
-                font-size: 0.85rem;
-            }
-            .nav-links .btn-primary {
-                padding: 0.5rem 0.95rem;
-                font-size: 0.82rem;
-            }
             .hero, .section-band, .cta-band, footer {
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
-            .hero p, .service-item p {
-                text-align: left;
+            .hero p {
                 font-size: 1rem;
             }
             .hero-actions .btn-primary,
             .hero-actions .btn-outline-light {
                 padding: 0.7rem 1.4rem;
                 font-size: 0.9rem;
+            }
+            .impact-card {
+                padding: 1.9rem 1.5rem;
             }
         }
     </style>
@@ -389,63 +664,152 @@
             <a href="index.html" class="heading1"><img src="name.webp" alt="KRISHI PRAKRITI" width="233" height="40"></a>
             <div class="nav-links">
                 <a href="index.html" class="nav-home">Home</a>
-                <a href="#services">Our Services</a>
-                <a href="contact.html" class="btn-primary">Book Service</a>
+                <a href="#focus">Services</a>
+                <a href="#value">How It Works</a>
+                <a href="#impact">Impact</a>
+                <a href="contact.html" class="btn-primary">Partner With Us</a>
             </div>
         </div>
     </nav>
 
-    <!-- Full-Width Hero -->
+    <!-- Full-Width Hero (Slide 1) -->
     <header class="hero">
         <div class="hero-inner">
-            <h1>Drone Services</h1>
-            <p><strong>KRISHI PRAKRITI</strong> delivers advanced agricultural drone solutions for precision spraying, crop monitoring, and data-driven farm management. By integrating drone technology and site-specific application techniques, we help farmers optimise agricultural input utilisation, improve operational efficiency, and promote sustainable crop production.</p>
-            <p>Our services focus on targeted pesticide and fertiliser application, crop growth assessment, and efficient field operations, reducing unnecessary chemical usage and supporting precision-based agricultural practices.</p>
+            <span class="hero-eyebrow">Precision Application • AI-Powered Crop Intelligence • Rural Drone Entrepreneurship</span>
+            <h1>Drone Technology</h1>
+            <p><strong>KRISHI PRAKRITI</strong> goes beyond conventional drone spraying—bringing together site-specific application, AI-driven crop health monitoring, and rural drone entrepreneurship to optimise farm inputs, detect crop issues early, and build skilled opportunities in rural communities.</p>
             <div class="hero-actions">
                 <a href="contact.html" class="btn-primary">Book Service</a>
-                <a href="#services" class="btn-outline-light">Our Services</a>
+                <a href="#focus" class="btn-outline-light">Explore Our Focus</a>
             </div>
         </div>
     </header>
 
-    <!-- Our Services -->
-    <section id="services" class="section-band band-white">
+    <!-- Slide 2: Our Focus — Three Pillars -->
+    <section id="focus" class="section-band band-sand">
         <div class="section-inner">
-            <h2>Our Services</h2>
+            <span class="section-eyebrow">Our Focus</span>
+            <h2>Three pillars. One integrated vision.</h2>
+            <p class="section-lead">We go beyond conventional drone spraying by connecting precision operations, crop intelligence, and rural capability.</p>
 
-            <div class="grid-2">
-                <div class="service-item">
-                    <h3>Precision Spraying</h3>
-                    <p>Site-specific pesticide and fertiliser application to minimise input wastage and improve application efficiency.</p>
-                </div>
-
-                <div class="service-item">
-                    <h3>Variable-Rate Application</h3>
-                    <p>Targeted application of agricultural inputs based on crop requirements and field variability.</p>
-                </div>
-
-                <div class="service-item">
-                    <h3>Agricultural Field Mapping</h3>
-                    <p>Drone-based field surveys, spatial data collection, and crop-area assessment.</p>
-                </div>
-
-                <div class="service-item">
-                    <h3>Resource Optimisation</h3>
-                    <p>Potential reduction in pesticide usage by 40–50% and fertiliser usage by 30–40% compared with conventional application methods, subject to crop, field, and application conditions.</p>
-                </div>
-
-                <div class="service-item">
+            <div class="focus-grid">
+                <a href="#pillar-1" class="focus-card pillar-1">
+                    <span class="focus-num">01</span>
+                    <h3>Site-Specific Application</h3>
+                    <p>Applying only what is needed, where it is needed.</p>
+                </a>
+                <a href="#pillar-2" class="focus-card pillar-2">
+                    <span class="focus-num">02</span>
+                    <h3>Crop Health Monitoring</h3>
+                    <p>Turning aerial data into actionable agricultural insights.</p>
+                </a>
+                <a href="#pillar-3" class="focus-card pillar-3">
+                    <span class="focus-num">03</span>
                     <h3>Rural Drone Entrepreneurship</h3>
-                    <p>Training and engagement of local youth as agricultural drone operators and service providers.</p>
+                    <p>Empowering rural youth through technology and service-led opportunities.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slides 3, 4, 5: Detailed Pillar Sections -->
+    <section id="pillars" class="section-band band-cream">
+        <div class="section-inner">
+            <div class="pillar-stack">
+
+                <!-- Pillar 01 (Slide 3) -->
+                <article id="pillar-1" class="pillar-row">
+                    <div class="pillar-content">
+                        <span class="pillar-tag">Pillar 01</span>
+                        <h3>Site-Specific Application</h3>
+                        <p class="pillar-subtitle">Applying only what is needed, where it is needed.</p>
+                        <div class="pillar-statement">More targeted application.<br>Less unnecessary input use.</div>
+                        <p class="pillar-desc">Our drone-based spraying solutions support site-specific application of pesticides and fertilisers according to crop requirements and field conditions.</p>
+                    </div>
+                    <div class="pillar-media">
+                        <img src="drone/pillar-spraying.webp" alt="Agricultural drone performing precision site-specific spraying over crop rows" loading="lazy" decoding="async">
+                    </div>
+                </article>
+
+                <!-- Pillar 02 (Slide 4) -->
+                <article id="pillar-2" class="pillar-row is-reversed">
+                    <div class="pillar-content">
+                        <span class="pillar-tag">Pillar 02</span>
+                        <h3>Crop Health Monitoring</h3>
+                        <p class="pillar-subtitle">Turning aerial data into actionable agricultural insights.</p>
+                        <div class="pillar-statement">See beyond the surface.</div>
+                        <p class="pillar-desc">We combine drone-based imaging with AI and computer vision to monitor crop conditions and flag potential problems early.</p>
+                    </div>
+                    <div class="pillar-media">
+                        <img src="drone/pillar-monitoring.webp" alt="Drone imaging paired with AI computer vision leaf disease detection overlay" loading="lazy" decoding="async">
+                    </div>
+                </article>
+
+                <!-- Pillar 03 (Slide 5) -->
+                <article id="pillar-3" class="pillar-row">
+                    <div class="pillar-content">
+                        <span class="pillar-tag">Pillar 03</span>
+                        <h3>Rural Drone Entrepreneurship</h3>
+                        <p class="pillar-subtitle">Empowering rural youth through technology and service-led opportunities.</p>
+                        <div class="pillar-statement">Technology should create opportunity beyond the field.</div>
+                        <p class="pillar-desc">Training and engagement of local youth as agricultural drone operators and service providers across rural farming communities.</p>
+                    </div>
+                    <div class="pillar-media">
+                        <img src="drone/pillar-entrepreneurship.webp" alt="Local youth operator flying an agricultural spraying drone in the field" loading="lazy" decoding="async">
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Potential Impact -->
+    <section id="impact" class="section-band band-forest">
+        <div class="section-inner">
+            <span class="section-eyebrow">Potential Impact</span>
+            <h2>Making every input count.</h2>
+            <p class="section-lead">Precision agriculture aims to improve resource use while supporting efficient field operations.</p>
+
+            <div class="impact-grid">
+                <div class="impact-card stat-gold">
+                    <div class="impact-stat">25–35%</div>
+                    <div class="impact-label">Less Pesticide Usage</div>
+                    <p>Potential reduction compared with conventional application methods.</p>
+                </div>
+
+                <div class="impact-card stat-teal">
+                    <div class="impact-stat">30–40%</div>
+                    <div class="impact-label">Less Fertiliser Usage</div>
+                    <p>Potential reduction through precision application practices.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- 3 Drone Operation Images -->
-            <div class="service-gallery">
-                <img src="drone/drone1.webp" alt="Drone Operation">
-                <img src="drone/drone2.webp" alt="Drone Operation">
-                <img src="drone/drone3.webp" alt="Drone Operation">
+    <!-- Slide 7: How We Create Value -->
+    <section id="value" class="section-band band-sand">
+        <div class="section-inner">
+            <span class="section-eyebrow">How We Create Value</span>
+            <h2>From aerial intelligence to ground-level impact.</h2>
+            <p class="section-lead">An integrated approach that connects technology with practical agricultural needs.</p>
+
+            <div class="value-flow" role="list" aria-label="Drone value creation stages">
+                <div class="chevron-step step-assess" role="listitem">Assess</div>
+                <div class="chevron-step step-deploy" role="listitem">Deploy</div>
+                <div class="chevron-step step-analyse" role="listitem">Analyse</div>
+                <div class="chevron-step step-improve" role="listitem">Improve</div>
             </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Closing Vision & Collaborate CTA -->
+    <section class="cta-band">
+        <div class="cta-inner">
+            <div class="cta-text">
+                <h2>Beyond Drones.<br>Towards Intelligent Agriculture.</h2>
+                <p>We envision an agricultural ecosystem where precision operations, artificial intelligence, and rural entrepreneurship work together to create a more productive, resource-efficient, and sustainable future.</p>
+            </div>
+            <a href="contact.html" class="btn-primary">Let's Collaborate</a>
         </div>
     </section>
 
