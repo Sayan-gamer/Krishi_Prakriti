@@ -149,17 +149,17 @@
             background-color: var(--brand-primary);
             color: #ffffff !important;
             text-decoration: none;
-            padding: 0.8rem 1.8rem;
-            border-radius: 999px;
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
             font-weight: 600;
             font-size: 0.95rem;
             box-shadow: 0 4px 12px rgba(184, 93, 43, 0.2);
-            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
         }
 
         .btn-primary:hover {
             background-color: var(--brand-hover);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(184, 93, 43, 0.28);
         }
 
@@ -167,12 +167,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: rgba(255, 255, 255, 0.08);
+            background-color: transparent;
             color: #faf8f5 !important;
-            border: 1.5px solid rgba(250, 248, 245, 0.5);
+            border: 1.5px solid rgba(250, 248, 245, 0.45);
             text-decoration: none;
-            padding: 0.8rem 1.8rem;
-            border-radius: 999px;
+            padding: 0.75rem 1.6rem;
+            border-radius: 8px;
             font-weight: 600;
             font-size: 0.95rem;
             transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -205,8 +205,8 @@
             background: rgba(27, 54, 43, 0.55);
             border: 1px solid rgba(243, 200, 98, 0.42);
             border-radius: 999px;
-            padding: 0.4rem 1.1rem;
-            font-size: 0.88rem;
+            padding: 0.35rem 1rem;
+            font-size: 1rem;
             font-weight: 600;
             letter-spacing: 0.02em;
             margin-bottom: 1.4rem;
@@ -223,7 +223,7 @@
 
         .hero p {
             color: #e9e4da;
-            font-size: 1.12rem;
+            font-size: 1.18rem;
             max-width: 780px;
             margin-bottom: 2.3rem;
             line-height: 1.72;
@@ -244,17 +244,36 @@
         }
 
         .band-cream {
-            background-color: var(--bg-cream);
+            background-color: #091d14;
+            background-image: linear-gradient(rgba(6, 22, 16, 0.34), rgba(5, 18, 13, 0.44)), url('flow.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #f4f8f5;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .band-sand {
-            background-color: var(--bg-sand);
+            background-color: #0a1f16;
+            background-image: linear-gradient(rgba(8, 24, 17, 0.46), rgba(6, 20, 14, 0.56)), url('flow02.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #f4f8f5;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .band-forest {
-            background-color: var(--brand-dark);
-            color: #faf8f5;
-            border-bottom: none;
+            background-color: #071710;
+            background-image: linear-gradient(rgba(6, 18, 13, 0.38), rgba(5, 14, 10, 0.50)), url('flow03.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .section-inner {
@@ -265,33 +284,36 @@
 
         .section-eyebrow {
             display: inline-block;
-            font-size: 0.82rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--brand-gold);
-            margin-bottom: 0.65rem;
+            color: #f3c862;
+            margin-bottom: 0.7rem;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
         }
 
         .section-inner h2 {
             font-size: clamp(1.9rem, 3.2vw, 2.65rem);
-            color: var(--brand-dark);
+            color: #ffffff;
             margin-bottom: 0.9rem;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
         }
 
         .band-forest .section-inner h2 {
-            color: #faf8f5;
+            color: #ffffff;
         }
 
         .section-lead {
-            font-size: 1.08rem;
-            color: var(--text-body);
+            font-size: 1.1rem;
+            color: #f0f6f2;
             max-width: 760px;
             margin-bottom: 2.75rem;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
         }
 
         .band-forest .section-lead {
-            color: #d6e2db;
+            color: #e4eee7;
         }
 
         /* --- Slide 2: Three Pillars Overview --- */
@@ -302,28 +324,31 @@
         }
 
         .focus-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-left: 5px solid var(--brand-dark);
+            background-color: rgba(12, 32, 23, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-left: 5px solid #86efac;
             border-radius: 14px;
             padding: 1.9rem 1.75rem;
             text-decoration: none;
-            color: inherit;
-            box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
+            color: #f4f8f5;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
             display: flex;
             flex-direction: column;
             gap: 0.55rem;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .focus-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(28, 25, 23, 0.09);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+            background-color: rgba(16, 40, 29, 0.84);
         }
 
-        .focus-card.pillar-1 { border-left-color: #3b7a2a; }
-        .focus-card.pillar-2 { border-left-color: #1e7556; }
-        .focus-card.pillar-3 { border-left-color: #1b362b; }
+        .focus-card.pillar-1 { border-left-color: #86efac; }
+        .focus-card.pillar-2 { border-left-color: #6ee7b7; }
+        .focus-card.pillar-3 { border-left-color: #b7d7a8; }
 
         .focus-num {
             font-family: 'Fraunces', Georgia, serif;
@@ -332,22 +357,22 @@
             letter-spacing: 0.04em;
         }
 
-        .pillar-1 .focus-num { color: #3b7a2a; }
-        .pillar-2 .focus-num { color: #1e7556; }
-        .pillar-3 .focus-num { color: #1b362b; }
+        .pillar-1 .focus-num { color: #86efac; }
+        .pillar-2 .focus-num { color: #6ee7b7; }
+        .pillar-3 .focus-num { color: #b7d7a8; }
 
-        .focus-card.pillar-1 h3 { color: #27571d; }
-        .focus-card.pillar-2 h3 { color: #14533e; }
-        .focus-card.pillar-3 h3 { color: #1b362b; }
+        .focus-card.pillar-1 h3 { color: #dcfce7; }
+        .focus-card.pillar-2 h3 { color: #d1fae5; }
+        .focus-card.pillar-3 h3 { color: #edf6e9; }
 
         .focus-card h3 {
             font-size: 1.42rem;
-            color: var(--brand-dark);
+            color: #ffffff;
         }
 
         .focus-card p {
-            font-size: 0.96rem;
-            color: var(--text-muted);
+            font-size: 1.02rem;
+            color: #d9e6de;
             margin-top: 0.2rem;
         }
 
@@ -374,25 +399,29 @@
             order: -1;
         }
 
+        .pillar-content {
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.48);
+        }
+
         .pillar-tag {
             display: inline-block;
-            font-size: 0.8rem;
+            font-size: 1.05rem;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #2e5940;
-            margin-bottom: 0.55rem;
+            color: #86efac;
+            margin-bottom: 0.6rem;
         }
 
         .pillar-content h3 {
             font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-            color: var(--brand-dark);
+            color: #ffffff;
             margin-bottom: 0.55rem;
         }
 
         .pillar-subtitle {
-            font-size: 1.06rem;
-            color: var(--text-muted);
+            font-size: 1.1rem;
+            color: #d4e3da;
             margin-bottom: 1.35rem;
         }
 
@@ -400,38 +429,41 @@
             font-family: 'Fraunces', Georgia, serif;
             font-size: clamp(1.22rem, 1.9vw, 1.48rem);
             font-weight: 600;
-            color: var(--brand-dark);
+            color: #ffffff;
             line-height: 1.35;
             padding-left: 1rem;
-            border-left: 4px solid #2e5940;
+            border-left: 4px solid #86efac;
             margin-bottom: 1.25rem;
         }
 
-        /* Distinct green palettes per pillar */
-        #pillar-1 .pillar-tag { color: #3b7a2a; }
-        #pillar-1 .pillar-content h3 { color: #27571d; }
-        #pillar-1 .pillar-statement { color: #27571d; border-left-color: #3b7a2a; }
+        /* Distinct bright green palettes per pillar */
+        #pillar-1 .pillar-tag { color: #86efac; }
+        #pillar-1 .pillar-content h3,
+        #pillar-1 .pillar-subtitle,
+        #pillar-1 .pillar-statement,
+        #pillar-1 .pillar-content p.pillar-desc { color: #ffffff; }
+        #pillar-1 .pillar-statement { border-left-color: #86efac; }
 
-        #pillar-2 .pillar-tag { color: #1e7556; }
-        #pillar-2 .pillar-content h3 { color: #14533e; }
-        #pillar-2 .pillar-statement { color: #14533e; border-left-color: #1e7556; }
+        #pillar-2 .pillar-tag { color: #6ee7b7; }
+        #pillar-2 .pillar-content h3 { color: #d1fae5; }
+        #pillar-2 .pillar-statement { color: #ecfdf5; border-left-color: #6ee7b7; }
 
-        #pillar-3 .pillar-tag { color: #2e5940; }
-        #pillar-3 .pillar-content h3 { color: #1b362b; }
-        #pillar-3 .pillar-statement { color: #1b362b; border-left-color: #1b362b; }
+        #pillar-3 .pillar-tag { color: #c4e2b6; }
+        #pillar-3 .pillar-content h3 { color: #e5f3de; }
+        #pillar-3 .pillar-statement { color: #f3f9f0; border-left-color: #c4e2b6; }
 
         .pillar-content p.pillar-desc {
             font-size: 1.02rem;
-            color: var(--text-body);
+            color: #f0f6f2;
             line-height: 1.72;
         }
 
         .pillar-media {
             border-radius: 18px;
             overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 14px 36px rgba(27, 54, 43, 0.1);
-            background-color: var(--bg-sand);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
+            background-color: #0b2017;
         }
 
         .pillar-media img {
@@ -447,7 +479,12 @@
 
         /* --- Slide 6: Potential Impact Metrics --- */
         #impact {
-            background: linear-gradient(135deg, #214e3a 0%, #163628 100%);
+            background-color: #071710;
+            background-image: linear-gradient(rgba(6, 18, 13, 0.36), rgba(5, 14, 10, 0.48)), url('flow03.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
         .impact-grid {
@@ -485,7 +522,7 @@
         }
 
         .impact-card p {
-            font-size: 1rem;
+            font-size: 1.02rem;
             color: #d6e2db;
             max-width: 440px;
         }
@@ -528,9 +565,14 @@
         /* --- Slide 8: Closing Vision & Collaborate CTA --- */
         .cta-band {
             width: 100%;
-            background: linear-gradient(135deg, #1b362b 0%, #142a21 100%);
+            background-color: #06150e;
+            background-image: linear-gradient(135deg, rgba(6, 18, 13, 0.40), rgba(4, 12, 9, 0.52)), url('flow03.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             padding: 4.75rem 3rem;
-            color: #faf8f5;
+            color: #ffffff;
         }
 
         .cta-inner {
@@ -572,6 +614,26 @@
         }
 
         /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .band-cream,
+            .band-sand,
+            .band-forest,
+            #impact,
+            .cta-band {
+                background-attachment: scroll;
+            }
+        }
+
+        @supports (-webkit-touch-callout: none) {
+            .band-cream,
+            .band-sand,
+            .band-forest,
+            #impact,
+            .cta-band {
+                background-attachment: scroll;
+            }
+        }
+
         @media (max-width: 960px) {
             .focus-grid {
                 grid-template-columns: 1fr;
@@ -642,13 +704,16 @@
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
+            .hero-eyebrow {
+                font-size: 0.82rem;
+            }
             .hero p {
-                font-size: 1rem;
+                font-size: 1.05rem;
             }
             .hero-actions .btn-primary,
             .hero-actions .btn-outline-light {
-                padding: 0.7rem 1.4rem;
-                font-size: 0.9rem;
+                padding: 0.75rem 1.6rem;
+                font-size: 0.95rem;
             }
             .impact-card {
                 padding: 1.9rem 1.5rem;
